@@ -5,11 +5,9 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ils = (n) => "₪" + Number(n).toLocaleString("he-IL");
   const CAT = { rings: "טבעות", necklaces: "שרשראות", earrings: "עגילים", bracelets: "צמידים" };
-  // real shops (own DB schema) get a products tab; walking-tour prospects are listed together in one tab
-  const shopIds = Object.keys(window.SHOPS).filter((id) => !window.SHOPS[id].prospect);
-  const TOUR = "tour";
+  const shopIds = Object.keys(window.SHOPS);
   let shopId = localStorage.getItem("adminShop");
-  if (!shopIds.includes(shopId) && shopId !== TOUR) shopId = shopIds[0];
+  if (!shopIds.includes(shopId)) shopId = shopIds[0];
   let rows = [], editing = null, newImgFile = null;
 
   const shop = () => window.SHOPS[shopId];
@@ -45,15 +43,12 @@
 
   // ---------- shops + list ----------
   function renderTabs() {
-    const tabs = shopIds.map((id) => [id, window.SHOPS[id].name]).concat([[TOUR, `עסקים לסיבוב (${(window.PROSPECTS || []).length})`]]);
+    const tabs = shopIds.map((id) => [id, window.SHOPS[id].name]);
     $("shopTabs").innerHTML = tabs.map(([id, name]) =>
       `<button class="shop-tab${id === shopId ? " on" : ""}" data-id="${id}" aria-pressed="${id === shopId}">${esc(name)}</button>`).join("");
   }
   function show() {
     renderTabs();
-    const tour = shopId === TOUR;
-    $("addBtn").hidden = tour; $("viewSite").hidden = tour;
-    if (tour) { $("settingsBtn").hidden = true; renderTour(); return; }
     $("shopTitle").textContent = shop().name;
     $("viewSite").href = `./?shop=${shopId}`;
     load(); syncSettingsBtn();
@@ -65,36 +60,6 @@
     show();
   };
 
-  // ---------- walking-tour prospects: each one is a demo brand of both sites ----------
-  const AREA = { raanana: "רעננה · סביב סמדר (אחוזה 109)", kfarsaba: "כפר סבא · סביב חנות זהב (ויצמן 84)" };
-  const SITES = [["אתר יוקרה", "https://lumoriuriya.github.io/JewelsPrestigiousPOC/"], ["אתר פשוט", "https://lumoriuriya.github.io/JewelsSimplePOC/"]];
-  function renderTour() {
-    const P = window.PROSPECTS || [], icons = window.PROSPECT_ICONS || {};
-    $("shopTitle").textContent = "עסקים לסיבוב";
-    $("countLine").textContent = `${P.length} עסקים בלי אתר, ממוינים לפי ציון · מספר הביקורות מוסתר בגוגל בלי התחברות`;
-    $("list").innerHTML = Object.keys(AREA).map((area) => {
-      const list = P.filter((p) => p.area === area).sort((a, b) => b.rating - a.rating || a.dist - b.dist);
-      return `<h3 class="tour-area">${esc(AREA[area])}</h3><div class="tour-grid">` + list.map((p) => {
-        const b = window.BRANDS[p.id], he = b.text.he;
-        const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(b.mapsQuery);
-        const icon = icons[p.id]
-          ? `<img src="${esc(icons[p.id])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'${esc(he.name.trim()[0])}'}))" />`
-          : `<span class="mono">${esc(he.name.trim()[0])}</span>`;
-        const dist = p.dist >= 1000 ? (p.dist / 1000).toFixed(1) + " ק\"מ" : p.dist + " מ'";
-        return `<article class="tour-card">
-          <div class="tour-icon">${icon}</div>
-          <div class="tour-body">
-            <h4>${esc(he.name)}</h4>
-            <p class="tour-score"><b>${p.rating ? p.rating.toFixed(1) : "—"}</b> <span aria-hidden="true">★</span> · ${p.reviews ? p.reviews + " ביקורות" : "ביקורות: לא ידוע"}</p>
-            <p>${esc(he.address)} · ${dist}</p>
-            <p dir="ltr" class="tour-phone"><a href="tel:${p.phone.replace(/\D/g, "")}">${esc(p.phone)}</a></p>
-            ${p.note ? `<p class="muted">${esc(p.note)}</p>` : ""}
-            <p class="tour-links">${SITES.map(([n, u]) => `<a href="${u}?shop=${p.id}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}<a href="${maps}" target="_blank" rel="noopener">גוגל מפות ↗</a></p>
-          </div>
-        </article>`;
-      }).join("") + `</div>`;
-    }).join("");
-  }
 
   async function load() {
     $("list").innerHTML = `<p class="empty">טוען…</p>`;
@@ -115,7 +80,6 @@
   }
   $("list").onclick = (e) => {
     const row = e.target.closest(".row");
-    if (shopId === TOUR) return;
     if (row) openEdit(rows.find((r) => r.id === +row.dataset.id));
   };
 

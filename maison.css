@@ -1,4 +1,4 @@
-/* Smadar · luxury showcase — monochrome editorial, wide bold headings, interactive hero */
+/* Luxury jewelry showcase — monochrome editorial, wide bold headings, interactive hero */
 :root {
   --bg: #FFFFFF; --tile: #F4F4F2; --ink: #000; --muted: #6B6B6B; --line: #E4E4E4;
   --btn: #000; --btn-ink: #fff; --hdr-solid: #fff; --foot: #000; --foot-ink: #fff; --foot-muted: #9A9A9A;
@@ -329,3 +329,5 @@ html[lang="ru"] .hero h1, html[lang="en"] .hero h1 { font-weight: 700; }
 @media (max-width: 1180px) { html[lang="ru"] .nav, html[lang="en"] .nav { font-size: .74rem; gap: .8rem; } }
 @media (max-width: 980px) { .logo.has-img img { height: 40px; margin: 0 auto; } }
 @media (max-width: 380px) { .logo.has-img img { height: 32px; max-width: 112px; } .tools { gap: .3rem; } .lang select { padding: .2rem .3rem; } }
+
+[hidden] { display: none !important; }
