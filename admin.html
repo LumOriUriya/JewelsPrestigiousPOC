@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
+  <!-- anti-clickjacking: the admin page refuses to work inside another site's frame (GitHub Pages cannot send frame-ancestors) -->
+  <style id="antiClickjack">html{display:none !important}</style>
+  <script>if (self === top) { document.getElementById("antiClickjack").remove(); } else { top.location = self.location; }</script>
   <title>ניהול תכשיטים · Lumou</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -130,7 +133,8 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- pinned version + SRI: the browser refuses the file if a single byte changes. To upgrade: new exact version + new hash -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
   <script src="data.js"></script>
   <script src="brands.js"></script>
   <script src="admin.js"></script>
