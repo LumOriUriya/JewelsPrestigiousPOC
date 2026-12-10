@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-mode="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>תכשיטים</title>
+  <script>
+    // language: ?lang= → saved choice → browser languages → English; direction follows the language
+    (function () {
+      var L = ["he", "en", "ru", "ar"], h = document.documentElement;
+      var q = new URLSearchParams(location.search).get("lang"), s = null;
+      try { s = localStorage.getItem("siteLang"); } catch (e) {}
+      var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+        .map(function (x) { x = String(x).slice(0, 2).toLowerCase(); return x === "iw" ? "he" : x; })
+        .filter(function (x) { return L.indexOf(x) >= 0; })[0];
+      var l = [q, s, nav, "en"].filter(function (x) { return L.indexOf(x) >= 0; })[0];
+      if (q && L.indexOf(q) >= 0) try { localStorage.setItem("siteLang", q); } catch (e) {}
+      h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
+      h.dataset.mode = localStorage.getItem("luxMode") || "light";
+      var m = localStorage.getItem("siteMotion");
+      h.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Heebo:wght@300;400;500;700;800&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="maison.css" />
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
+
+  <!-- HEADER: utility row + main row, transparent over the hero -->
+  <header class="hdr" id="hdr">
+    <div class="util">
+      <div class="util-side">
+        <a href="#boutique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span data-t="address">אחוזה 109, רעננה</span></a>
+      </div>
+      <div class="promo" role="region" data-ta="aria-label:promos">
+        <button class="promo-arw" id="promoPrev" type="button" data-ta="aria-label:promoPrev" aria-label="ההודעה הקודמת"><span aria-hidden="true">›</span></button>
+        <div class="announce" id="announce">
+          <span class="on"><span data-t="promo1">ייעוץ אישי בבוטיק, בתיאום מראש</span> <a href="#boutique" data-t="promo1a">לתיאום</a></span>
+          <span><span data-t="promo2">אריזת מתנה מהודרת לכל תכשיט</span> <a href="#selection" data-t="promo2a">לרעיונות למתנה</a></span>
+          <span><span data-t="promo3">ניקוי וליטוש חינם, לכל החיים</span> <a href="#services" data-t="promo3a">לשירותים</a></span>
+        </div>
+        <button class="promo-arw" id="promoNext" type="button" data-ta="aria-label:promoNext" aria-label="ההודעה הבאה"><span aria-hidden="true">‹</span></button>
+      </div>
+      <div class="util-side end">
+        <a href="#boutique" id="utilBook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span data-t="book">פגישה בבוטיק</span></a>
+        <a id="utilCall" href="#boutique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="contactUs">צרו קשר</span></a>
+      </div>
+    </div>
+    <div class="hdr-row">
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" data-ta="aria-label:menu" aria-label="תפריט"><i></i><i></i><i></i></button>
+      <a class="logo" id="logo" href="#main"></a>
+      <nav class="nav" data-ta="aria-label:mainNav" aria-label="ניווט ראשי">
+        <a href="#collection" data-cat="all" data-t="gifts">מתנות</a>
+        <a href="#collection" data-cat="rings" data-t="rings">טבעות</a>
+        <a href="#collection" data-cat="necklaces" data-t="necklaces">שרשראות</a>
+        <a href="#collection" data-cat="earrings" data-t="earrings">עגילים</a>
+        <a href="#collection" data-cat="bracelets" data-t="bracelets">צמידים</a>
+        <a href="#bridal" data-t="bridalShort">אירוסין</a>
+        <a href="#bespoke" data-t="bespoke">עיצוב אישי</a>
+        <a href="#boutique" data-t="boutique">הבוטיק</a>
+      </nav>
+      <div class="tools">
+        <div class="lang">
+          <label class="sr-only" for="langSel" data-t="langLabel">שפה</label>
+          <select id="langSel"></select>
+        </div>
+        <button class="icon-btn" id="modeBtn" type="button" data-ta="aria-label:modeBtn" aria-label="מצב בהיר / כהה">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+        <a class="acct" id="acct" href="admin.html" data-ta="aria-label:signin" aria-label="כניסה">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+          <span id="acctLabel" data-t="signin">כניסה</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <nav class="drawer" id="drawer" data-ta="aria-label:menu" aria-label="תפריט">
+    <a href="#collection" data-cat="all" data-t="gifts">מתנות</a>
+    <a href="#collection" data-cat="rings" data-t="rings">טבעות</a>
+    <a href="#collection" data-cat="necklaces" data-t="necklaces">שרשראות</a>
+    <a href="#collection" data-cat="earrings" data-t="earrings">עגילים</a>
+    <a href="#collection" data-cat="bracelets" data-t="bracelets">צמידים</a>
+    <a href="#bridal" data-t="bridal">אירוסין ונישואין</a>
+    <a href="#bespoke" data-t="bespoke">עיצוב אישי</a>
+    <a href="#boutique" data-t="boutique">הבוטיק</a>
+    <a class="small" href="admin.html" data-t="adminLogin">כניסת מנהל</a>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO VIDEO -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="stage" id="stage">
+        <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="glow" id="glow"></div>
+      <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+      <div id="spots"></div>
+      <div class="hero-copy">
+        <h1 id="heroTitle" data-t="heroTitle">הניצוץ שנשאר איתך</h1>
+        <p class="sub" data-th="heroSub">קולקציית החורף · <b>בבוטיק באחוזה 109, רעננה</b></p>
+        <div class="btns">
+          <a class="btn light" href="#selection" data-t="toSelection">לתכשיטים הנבחרים</a>
+          <a class="btn light" href="#boutique" data-t="toBook">לתיאום פגישה</a>
+        </div>
+      </div>
+      <div class="vctls">
+        <button class="vctl" id="vctl" type="button" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+        </button>
+        <span class="hint" id="hint" data-t="hint" aria-hidden="true">געו בתכשיט</span>
+      </div>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="sec" id="collections" aria-labelledby="hCats">
+      <header class="sec-head">
+        <h2 id="hCats" data-t="byCat">לפי קטגוריה</h2>
+        <div class="ulinks"><a href="#collection" data-cat="all" data-t="allJewelry">לכל התכשיטים</a><a href="#bridal" data-t="bridal">אירוסין ונישואין</a></div>
+      </header>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <!-- EDITORIAL: GIFTS -->
+    <section class="feature" id="gifts" aria-labelledby="hGifts">
+      <img id="giftsImg" alt="" data-ta="alt:giftsAlt" loading="lazy" />
+      <div class="feature-shade"></div>
+      <div class="feature-copy reveal">
+        <h2 id="hGifts" data-t="giftsTitle">מתנות עד ₪2,000</h2>
+        <p data-t="giftsText"></p>
+        <div class="btns">
+          <a class="btn light" href="#collection" data-cat="necklaces" data-t="necklaces">שרשראות</a>
+          <a class="btn light" href="#collection" data-cat="earrings" data-t="earrings">עגילים</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOST LOVED CAROUSEL -->
+    <section class="sec" id="selection" aria-labelledby="hLoved">
+      <header class="sec-head">
+        <h2 id="hLoved" data-t="loved">האהובים של הבוטיק</h2>
+        <div class="ulinks"><a href="#collection" data-cat="rings" data-t="rings">טבעות</a><a href="#collection" data-cat="necklaces" data-t="necklaces">שרשראות</a></div>
+      </header>
+      <div class="rail-wrap">
+        <button class="rail-arw prev" id="prevBtn" type="button" data-ta="aria-label:prev" aria-label="הקודם"><span aria-hidden="true">›</span></button>
+        <div class="rail" id="rail" tabindex="0" role="region" data-ta="aria-label:railLabel"></div>
+        <button class="rail-arw next" id="nextBtn" type="button" data-ta="aria-label:next" aria-label="הבא"><span aria-hidden="true">‹</span></button>
+      </div>
+    </section>
+
+    <!-- GUIDES MOSAIC -->
+    <section class="sec" id="bridal" aria-labelledby="hWorlds">
+      <header class="sec-head">
+        <h2 id="hWorlds" data-t="worlds">עולמות של סמדר</h2>
+        <p class="aside" data-t="worldsAside"></p>
+      </header>
+      <div class="mosaic">
+        <a class="tile reveal" href="#collection" data-cat="all"><img alt="" loading="lazy" data-img="0" /><b data-t="allGifts">כל המתנות</b></a>
+        <a class="tile reveal" href="#collection" data-cat="earrings"><img alt="" loading="lazy" data-img="1" /><b data-t="everyday">יומיומי</b></a>
+        <div class="tile wide reveal"><img alt="" loading="lazy" data-img="2" />
+          <div class="tile-in"><h3 data-t="bridal">אירוסין ונישואין</h3><span><a href="#collection" data-cat="rings" data-t="engRings">טבעות אירוסין</a><a href="#collection" data-cat="rings" data-t="wedRings">טבעות נישואין</a></span></div>
+        </div>
+        <a class="tile reveal" href="#collection" data-cat="bracelets"><img alt="" loading="lazy" data-img="3" /><b data-t="gold21">זהב 21K</b></a>
+        <a class="tile reveal" href="#collection" data-cat="rings"><img alt="" loading="lazy" data-img="4" /><b data-t="diamonds">יהלומים</b></a>
+      </div>
+    </section>
+
+    <!-- EDITORIAL: BESPOKE -->
+    <section class="feature dark" id="bespoke" aria-labelledby="hBespoke" data-sparkle="30" data-tone="dark" data-focus=".35,.4" data-mfocus=".5,.35">
+      <img id="bespokeImg" alt="" data-ta="alt:bespokeAlt" loading="lazy" />
+      <div class="feature-shade"></div>
+      <div class="feature-copy reveal">
+        <h2 id="hBespoke" data-t="bespoke">עיצוב אישי</h2>
+        <p class="kicker" data-th="bespokeKicker"></p>
+        <p data-t="bespokeText"></p>
+        <div class="btns"><a class="btn light" id="bespokeCta" href="#boutique" data-t="bespokeCta">לתיאום פגישת עיצוב</a></div>
+      </div>
+    </section>
+
+    <!-- FULL COLLECTION -->
+    <section class="sec" id="collection" aria-labelledby="hColl">
+      <header class="sec-head">
+        <h2 id="hColl" data-t="collection">הקולקציה</h2>
+        <div class="tabs" id="tabs" role="group" data-ta="aria-label:collection"></div>
+      </header>
+      <div class="grid" id="grid"></div>
+      <p class="vat" data-t="vat">המחירים כוללים מע״מ.</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="perks" id="services" data-ta="aria-label:ftrServices">
+      <ul>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="5"/><path d="M6 27c1.8-5 5.6-7.5 10-7.5S24.2 22 26 27"/></svg><b data-t="perk1"></b><span data-t="perk1s"></span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12l5 7-11 17L5 11z"/><path d="M5 11h22M12 4l4 24M20 4l-4 24"/></svg><b data-t="perk2"></b><span data-t="perk2s"></span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="15"/><path d="M3 8h26v4H3zM16 8v19M16 8c-2-4-8-5-8-1s8 1 8 1 8 3 8-1-6-3-8 1"/></svg><b data-t="perk3"></b><span data-t="perk3s"></span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="8"/><path d="M12 6l4 4 4-4"/><path d="M16 14v4l3 2"/></svg><b data-t="perk4"></b><span data-t="perk4s"></span></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l2.6 8.4L27 14l-8.4 2.6L16 25l-2.6-8.4L5 14l8.4-2.6z"/></svg><b data-t="perk5"></b><span data-t="perk5s"></span></li>
+      </ul>
+    </section>
+
+    <!-- BOUTIQUE -->
+    <section class="boutique" id="boutique" aria-labelledby="hBoutique">
+      <figure class="b-media reveal"><img id="boutiqueImg" alt="" data-ta="alt:boutiqueAlt" loading="lazy" /></figure>
+      <div class="b-copy reveal">
+        <h2 id="hBoutique" data-t="boutiqueTitle">הבוטיק ברעננה</h2>
+        <p class="kicker" data-th="boutiqueKicker"></p>
+        <p data-t="boutiqueText"></p>
+        <table class="hours" id="hours"><caption class="sr-only" data-t="hoursCap">שעות פתיחה</caption><tbody></tbody></table>
+        <div class="btns">
+          <a class="btn" id="callLink"></a>
+          <a class="btn ghost" id="navLink" target="_blank" rel="noopener"><span data-t="navTo">ניווט לבוטיק</span><span class="sr-only" data-t="newTab"></span></a>
+        </div>
+        <div class="rating" id="rating"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ftr">
+    <div class="ftr-top">
+      <div class="ftr-join">
+        <h2 data-t="ftrJoin">נשמח לראות אותך בבוטיק</h2>
+        <p data-t="ftrJoinText"></p>
+        <a class="btn light" id="ftrCta"></a>
+      </div>
+      <div class="ftr-cols">
+        <div><h2 data-t="ftrCollections">קולקציות</h2><a href="#collection" data-cat="rings" data-t="rings"></a><a href="#collection" data-cat="necklaces" data-t="necklaces"></a><a href="#collection" data-cat="earrings" data-t="earrings"></a><a href="#collection" data-cat="bracelets" data-t="bracelets"></a></div>
+        <div><h2 data-t="ftrServices">שירותים</h2><a href="#bespoke" data-t="bespoke"></a><a href="#services" data-t="sizing"></a><a href="#services" data-t="polish"></a><a href="#services" data-t="giftwrap"></a></div>
+        <div><h2 data-t="boutique">הבוטיק</h2><span data-t="address"></span><span id="ftrHours"></span><a id="ftrPhone"></a><a href="accessibility.html" data-t="a11yLink">הצהרת נגישות</a></div>
+      </div>
+    </div>
+    <div class="ftr-logo" id="ftrLogo" aria-hidden="true"></div>
+    <p class="legal"><span data-t="legal"></span> · <a href="accessibility.html" data-t="a11yLink">הצהרת נגישות</a></p>
+    <a class="fab" id="fab" data-ta="aria-label:fab" aria-label="יצירת קשר"></a>
+  </footer>
+
+  <!-- PRODUCT DIALOG -->
+  <dialog class="pd" id="pd" aria-labelledby="pdName">
+    <button class="pd-x" id="pdX" type="button" data-ta="aria-label:close" aria-label="סגירה"><span aria-hidden="true">✕</span></button>
+    <div class="pd-grid">
+      <figure class="pd-media"><img id="pdImg" alt="" /></figure>
+      <div class="pd-body">
+        <p class="pd-cat" id="pdCat"></p>
+        <h2 id="pdName"></h2>
+        <p class="pd-price" id="pdPrice"></p>
+        <ul class="pd-specs" id="pdSpecs"></ul>
+        <a class="btn" id="pdCta" href="#boutique"></a>
+        <p class="pd-note" data-t="pdNote"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="brands.js"></script>
+  <script src="i18n.js"></script>
+  <script src="maison.js"></script>
+  <script src="sparkle.js"></script>
+</body>
+</html>

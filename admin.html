@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-palette="noir" data-mode="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ניהול תכשיטים · Lumou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section class="login" id="loginView" hidden>
+    <div class="login-card">
+      <p class="brand">LUMOU</p>
+      <h1>ניהול תכשיטים</h1>
+      <p class="muted">הכניסה מותרת רק לחשבון LumOriUriya@gmail.com</p>
+      <button class="btn btn-google" id="googleBtn" type="button">
+        <svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        התחברות עם Google
+      </button>
+      <p class="msg" id="loginMsg"></p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section class="app" id="appView" hidden>
+    <header class="top">
+      <div class="brand-row"><p class="brand">LUMOU</p><span class="muted">ניהול תכשיטים</span></div>
+      <nav class="shops" id="shopTabs"></nav>
+      <div class="top-end">
+        <a class="link" id="viewSite" target="_blank" rel="noopener">לצפייה באתר ↗</a>
+                <button class="link" id="logoutBtn">יציאה</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="bar">
+        <div>
+          <h2 id="shopTitle"></h2>
+          <p class="muted" id="countLine"></p>
+        </div>
+        <div class="bar-btns">
+          <button class="btn btn-line" id="settingsBtn" type="button" hidden>הגדרות אתר · לוגו</button>
+          <button class="btn btn-gold" id="addBtn">+ תכשיט חדש</button>
+        </div>
+      </div>
+      <div class="table" id="list"></div>
+    </main>
+  </section>
+
+  <!-- EDIT DIALOG -->
+  <dialog class="dlg" id="editDlg">
+    <form id="editForm" method="dialog">
+      <h3 id="editTitle">תכשיט</h3>
+      <div class="edit-grid">
+        <div class="img-box">
+          <img id="imgPreview" alt="" />
+          <label class="btn btn-line upload">העלאת תמונה<input type="file" id="imgFile" accept="image/*" hidden /></label>
+          <p class="hint">JPG או PNG, עדיף לאורך (4:5)</p>
+        </div>
+        <div class="fields">
+          <label>שם התכשיט<input id="f_name" required /></label>
+          <label>קטגוריה
+            <select id="f_category">
+              <option value="rings">טבעות</option>
+              <option value="necklaces">שרשראות</option>
+              <option value="earrings">עגילים</option>
+              <option value="bracelets">צמידים</option>
+            </select>
+          </label>
+          <div class="two">
+            <label>מחיר (₪)<input id="f_price" type="number" min="0" step="1" required /></label>
+            <label>סדר הצגה<input id="f_sort" type="number" step="1" /></label>
+          </div>
+          <label>מתכת<input id="f_metal" placeholder="זהב צהוב 14K" /></label>
+          <label>אבנים<input id="f_stone" placeholder="יהלום 0.30 קראט" /></label>
+          <label>תגית<input id="f_tag" placeholder="חדש / רב מכר / מתנה" /></label>
+          <label class="check"><input id="f_active" type="checkbox" /> מוצג באתר</label>
+        </div>
+      </div>
+      <p class="msg" id="editMsg"></p>
+      <div class="dlg-actions">
+        <button class="btn btn-danger" type="button" id="deleteBtn">מחיקה</button>
+        <span></span>
+        <button class="btn btn-line" type="button" id="cancelBtn">ביטול</button>
+        <button class="btn btn-gold" type="submit" id="saveBtn">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <!-- SITE SETTINGS DIALOG (logo, name, contact) -->
+  <dialog class="dlg" id="setDlg" aria-labelledby="setTitle">
+    <form id="setForm" method="dialog">
+      <h3 id="setTitle">הגדרות אתר</h3>
+      <div class="edit-grid">
+        <div class="img-box">
+          <img id="logoPreview" alt="תצוגה מקדימה של הלוגו" class="logo-prev" />
+          <label class="btn btn-line upload">העלאת לוגו<input type="file" id="logoFile" accept="image/png,image/svg+xml,image/webp,image/jpeg" hidden /></label>
+          <button class="btn btn-line" type="button" id="logoClear">חזרה ללוגו המקורי</button>
+          <p class="hint">PNG או SVG עם רקע שקוף. הלוגו מוצג בלבן על הסרטון ובשחור בגלילה.</p>
+        </div>
+        <div class="fields">
+          <label>לוגו כטקסט (כשאין תמונה)<input id="s_logo_text" dir="ltr" /></label>
+          <div class="two">
+            <label>טלפון<input id="s_phone" dir="ltr" inputmode="tel" /></label>
+            <label>וואטסאפ (972…)<input id="s_whatsapp" dir="ltr" inputmode="numeric" placeholder="ריק = שיחת טלפון" /></label>
+          </div>
+          <fieldset class="langs"><legend>שם העסק</legend>
+            <label>עברית<input id="s_name_he" /></label><label>English<input id="s_name_en" dir="ltr" /></label>
+            <label>Русский<input id="s_name_ru" dir="ltr" /></label><label>العربية<input id="s_name_ar" dir="rtl" /></label>
+          </fieldset>
+          <fieldset class="langs"><legend>כתובת</legend>
+            <label>עברית<input id="s_address_he" /></label><label>English<input id="s_address_en" dir="ltr" /></label>
+            <label>Русский<input id="s_address_ru" dir="ltr" /></label><label>العربية<input id="s_address_ar" dir="rtl" /></label>
+          </fieldset>
+        </div>
+      </div>
+      <p class="msg" id="setMsg" role="status"></p>
+      <div class="dlg-actions">
+        <span></span><span></span>
+        <button class="btn btn-line" type="button" id="setCancel">ביטול</button>
+        <button class="btn btn-gold" type="submit" id="setSave">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
+  <script src="brands.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
