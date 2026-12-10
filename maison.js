@@ -49,11 +49,12 @@
     lg.classList.toggle("has-img", !!B.logo.img);
     $("ftrLogo").innerHTML = B.logo.img ? `<img src="${esc(B.logo.img)}" alt="" />` : esc(B.logo.text);
     $("hours").tBodies[0].innerHTML = B.hours.map(([d, h]) => `<tr><th scope="row">${esc(t(d))}</th><td dir="ltr">${esc(h || t("closed"))}</td></tr>`).join("");
+    $("hours").hidden = !B.hours.length;
     $("ftrHours").textContent = B.hours.slice(0, 2).map(([d, h]) => `${t(d)} ${h}`).join(" · ");
     $("ftrPhone").textContent = B.phone; $("ftrPhone").href = telHref(); $("ftrPhone").dir = "ltr";
     const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(B.mapsQuery);
     $("navLink").href = maps;
-    $("rating").innerHTML = B.rating ? `<b>${B.rating.value}</b><span class="st" aria-hidden="true">★★★★★</span><a href="${maps}" target="_blank" rel="noopener">${esc(B.rating.count ? t("reviewsN", { n: B.rating.count }) : t("reviews"))}${NEWTAB()}</a>` : "";
+    $("rating").innerHTML = B.rating ? `<b>${B.rating.value.toFixed(1)}</b><span class="st" aria-hidden="true">★★★★★</span><a href="${maps}" target="_blank" rel="noopener">${esc(B.rating.count ? t("reviewsN", { n: B.rating.count }) : t("reviews"))}${NEWTAB()}</a>` : "";
     const general = contact(t("waGeneral"));
     setLink($("callLink"), general, esc(B.whatsapp ? t("bookWa") : t("bookCall")));
     setLink($("bespokeCta"), contact(t("waBespoke")), esc(t("bespokeCta")));
@@ -199,7 +200,7 @@
   $("prevBtn").onclick = () => $("rail").scrollBy({ left: -dirSign * step() * 2, behavior: "smooth" });
 
   async function load() {
-    try {
+    if (B.schema) try { // demo brands without a database keep the built-in catalog
       const r = await fetch(`${window.DB.url}/rest/v1/products?select=*&active=eq.true&order=sort.asc,id.asc`, { headers: SB_HEAD });
       if (!r.ok) throw new Error(r.status);
       const rows = await r.json();
@@ -208,6 +209,7 @@
     renderRail(); renderGrid(); labelHotspots();
   }
   async function loadSettings() {
+    if (!B.schema) return;
     try {
       const r = await fetch(`${window.DB.url}/rest/v1/settings?select=data&id=eq.1`, { headers: SB_HEAD });
       if (!r.ok) return; // no settings table yet: keep brand.js defaults

@@ -5,9 +5,11 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ils = (n) => "₪" + Number(n).toLocaleString("he-IL");
   const CAT = { rings: "טבעות", necklaces: "שרשראות", earrings: "עגילים", bracelets: "צמידים" };
-  const shopIds = Object.keys(window.SHOPS);
+  // real shops (own DB schema) get a products tab; walking-tour prospects are listed together in one tab
+  const shopIds = Object.keys(window.SHOPS).filter((id) => !window.SHOPS[id].prospect);
+  const TOUR = "tour";
   let shopId = localStorage.getItem("adminShop");
-  if (!shopIds.includes(shopId)) shopId = shopIds[0];
+  if (!shopIds.includes(shopId) && shopId !== TOUR) shopId = shopIds[0];
   let rows = [], editing = null, newImgFile = null;
 
   const shop = () => window.SHOPS[shopId];
@@ -29,7 +31,7 @@
     }
     $("loginView").hidden = !!email;
     $("appView").hidden = !email;
-    if (email) { renderTabs(); load(); syncSettingsBtn(); }
+    if (email) show();
   }
   $("googleBtn").onclick = async () => {
     $("loginMsg").textContent = "";
@@ -43,17 +45,56 @@
 
   // ---------- shops + list ----------
   function renderTabs() {
-    $("shopTabs").innerHTML = shopIds.map((id) =>
-      `<button class="shop-tab${id === shopId ? " on" : ""}" data-id="${id}">${esc(window.SHOPS[id].name)}</button>`).join("");
+    const tabs = shopIds.map((id) => [id, window.SHOPS[id].name]).concat([[TOUR, `עסקים לסיבוב (${(window.PROSPECTS || []).length})`]]);
+    $("shopTabs").innerHTML = tabs.map(([id, name]) =>
+      `<button class="shop-tab${id === shopId ? " on" : ""}" data-id="${id}" aria-pressed="${id === shopId}">${esc(name)}</button>`).join("");
+  }
+  function show() {
+    renderTabs();
+    const tour = shopId === TOUR;
+    $("addBtn").hidden = tour; $("viewSite").hidden = tour;
+    if (tour) { $("settingsBtn").hidden = true; renderTour(); return; }
     $("shopTitle").textContent = shop().name;
     $("viewSite").href = `./?shop=${shopId}`;
+    load(); syncSettingsBtn();
   }
   $("shopTabs").onclick = (e) => {
     const b = e.target.closest(".shop-tab");
     if (!b) return;
     shopId = b.dataset.id; localStorage.setItem("adminShop", shopId);
-    renderTabs(); load(); syncSettingsBtn();
+    show();
   };
+
+  // ---------- walking-tour prospects: each one is a demo brand of both sites ----------
+  const AREA = { raanana: "רעננה · סביב סמדר (אחוזה 109)", kfarsaba: "כפר סבא · סביב חנות זהב (ויצמן 84)" };
+  const SITES = [["אתר יוקרה", "https://lumoriuriya.github.io/JewelsPrestigiousPOC/"], ["אתר פשוט", "https://lumoriuriya.github.io/JewelsSimplePOC/"]];
+  function renderTour() {
+    const P = window.PROSPECTS || [], icons = window.PROSPECT_ICONS || {};
+    $("shopTitle").textContent = "עסקים לסיבוב";
+    $("countLine").textContent = `${P.length} עסקים בלי אתר, ממוינים לפי ציון · מספר הביקורות מוסתר בגוגל בלי התחברות`;
+    $("list").innerHTML = Object.keys(AREA).map((area) => {
+      const list = P.filter((p) => p.area === area).sort((a, b) => b.rating - a.rating || a.dist - b.dist);
+      return `<h3 class="tour-area">${esc(AREA[area])}</h3><div class="tour-grid">` + list.map((p) => {
+        const b = window.BRANDS[p.id], he = b.text.he;
+        const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(b.mapsQuery);
+        const icon = icons[p.id]
+          ? `<img src="${esc(icons[p.id])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mono',textContent:'${esc(he.name.trim()[0])}'}))" />`
+          : `<span class="mono">${esc(he.name.trim()[0])}</span>`;
+        const dist = p.dist >= 1000 ? (p.dist / 1000).toFixed(1) + " ק\"מ" : p.dist + " מ'";
+        return `<article class="tour-card">
+          <div class="tour-icon">${icon}</div>
+          <div class="tour-body">
+            <h4>${esc(he.name)}</h4>
+            <p class="tour-score"><b>${p.rating ? p.rating.toFixed(1) : "—"}</b> <span aria-hidden="true">★</span> · ${p.reviews ? p.reviews + " ביקורות" : "ביקורות: לא ידוע"}</p>
+            <p>${esc(he.address)} · ${dist}</p>
+            <p dir="ltr" class="tour-phone"><a href="tel:${p.phone.replace(/\D/g, "")}">${esc(p.phone)}</a></p>
+            ${p.note ? `<p class="muted">${esc(p.note)}</p>` : ""}
+            <p class="tour-links">${SITES.map(([n, u]) => `<a href="${u}?shop=${p.id}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}<a href="${maps}" target="_blank" rel="noopener">גוגל מפות ↗</a></p>
+          </div>
+        </article>`;
+      }).join("") + `</div>`;
+    }).join("");
+  }
 
   async function load() {
     $("list").innerHTML = `<p class="empty">טוען…</p>`;
@@ -74,6 +115,7 @@
   }
   $("list").onclick = (e) => {
     const row = e.target.closest(".row");
+    if (shopId === TOUR) return;
     if (row) openEdit(rows.find((r) => r.id === +row.dataset.id));
   };
 
@@ -139,46 +181,31 @@
     $("editDlg").close(); toast("נמחק"); load();
   };
 
-  // ---------- site settings: logo, name, contact (shops whose site reads <schema>.settings) ----------
-  // every shop on this site reads <schema>.settings; the default logo comes from brands.js
+  // ---------- site settings: name, contact (shops whose site reads <schema>.settings) ----------
+  // no logo upload on purpose: the logo stays the one in brands.js
   const SETTINGS_SHOPS = shopIds;
-  const DEFAULT_LOGO = Object.fromEntries(shopIds.map((id) => [id, window.SHOPS[id].logo || ""]));
   const SL = ["he", "en", "ru", "ar"];
   const settingsTable = () => sb.schema(shop().schema).from("settings");
-  let sData = {}, newLogo = null;
+  let sData = {};
   const syncSettingsBtn = () => ($("settingsBtn").hidden = !SETTINGS_SHOPS.includes(shopId));
   $("settingsBtn").onclick = async () => {
-    $("setMsg").textContent = "טוען…"; newLogo = null; $("logoFile").value = "";
+    $("setMsg").textContent = "טוען…";
     const { data, error } = await settingsTable().select("data").eq("id", 1).maybeSingle();
     $("setMsg").textContent = error ? "טבלת ההגדרות עוד לא קיימת: צריך להריץ את supabase/settings.sql" : "";
     sData = data?.data || {};
-    $("s_logo_text").value = sData.logo_text || "";
     $("s_phone").value = sData.phone || "";
     $("s_whatsapp").value = sData.whatsapp || "";
     SL.forEach((l) => ["name", "address"].forEach((k) => ($(`s_${k}_${l}`).value = sData.text?.[l]?.[k] || "")));
-    const lg = sData.logo_img || DEFAULT_LOGO[shopId] || ""; $("logoPreview").src = lg; $("logoPreview").hidden = !lg;
     $("setTitle").textContent = "הגדרות אתר · " + shop().name;
     $("setDlg").showModal();
   };
-  $("logoFile").onchange = (e) => {
-    newLogo = e.target.files[0] || null;
-    if (newLogo) { $("logoPreview").src = URL.createObjectURL(newLogo); $("logoPreview").hidden = false; }
-  };
-  $("logoClear").onclick = () => { newLogo = null; sData.logo_img = ""; $("logoFile").value = ""; const lg = DEFAULT_LOGO[shopId]; $("logoPreview").src = lg || ""; $("logoPreview").hidden = !lg; };
   $("setCancel").onclick = () => $("setDlg").close();
   $("setForm").onsubmit = async (e) => {
     e.preventDefault();
     const btn = $("setSave"); btn.disabled = true; $("setMsg").textContent = "";
     try {
-      const d = { ...sData, logo_text: $("s_logo_text").value.trim(), phone: $("s_phone").value.trim(), whatsapp: $("s_whatsapp").value.replace(/\D/g, ""), text: {} };
+      const d = { ...sData, logo_img: "", logo_text: "", phone: $("s_phone").value.trim(), whatsapp: $("s_whatsapp").value.replace(/\D/g, ""), text: {} };
       SL.forEach((l) => { d.text[l] = { ...(sData.text?.[l] || {}), name: $(`s_name_${l}`).value.trim(), address: $(`s_address_${l}`).value.trim() }; });
-      if (newLogo) {
-        const ext = (newLogo.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
-        const path = `brand/logo-${Date.now()}.${ext}`;
-        const { error } = await sb.storage.from(shop().bucket).upload(path, newLogo, { contentType: newLogo.type, upsert: false });
-        if (error) throw error;
-        d.logo_img = sb.storage.from(shop().bucket).getPublicUrl(path).data.publicUrl;
-      }
       const { error } = await settingsTable().upsert({ id: 1, data: d, updated_at: new Date().toISOString() });
       if (error) throw error;
       $("setDlg").close(); toast("נשמר — מופיע באתר");

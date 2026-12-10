@@ -91,3 +91,17 @@ input[readonly] { opacity: .7; }
 .langs { border: 1px solid var(--line, #333); padding: .7rem .9rem .9rem; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem .9rem; }
 .langs legend { padding: 0 .4rem; font-size: .85rem; }
 .logo-prev { object-fit: contain !important; background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+
+/* walking-tour prospects */
+.tour-area { color: var(--gold); font-weight: 500; margin: 1.6rem 0 .8rem; }
+.tour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; }
+.tour-card { display: flex; gap: .9rem; border: 1px solid var(--line); padding: .9rem; }
+.tour-icon { flex: none; width: 72px; height: 72px; }
+.tour-icon img, .tour-icon .mono { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; display: grid; place-items: center; }
+.tour-icon .mono { border: 1px solid var(--gold); color: var(--gold); font-size: 1.8rem; }
+.tour-body h4 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.tour-body p { margin: .15rem 0; font-size: .9rem; }
+.tour-score b { color: var(--gold); font-size: 1.05rem; }
+.tour-phone { text-align: right; }
+.tour-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .45rem !important; }
+.tour-links a, .tour-phone a { color: var(--gold); }
