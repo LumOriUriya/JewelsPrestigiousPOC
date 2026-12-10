@@ -44,7 +44,7 @@
           <p class="muted" id="countLine"></p>
         </div>
         <div class="bar-btns">
-          <button class="btn btn-line" id="settingsBtn" type="button" hidden>הגדרות אתר · לוגו</button>
+          <button class="btn btn-line" id="settingsBtn" type="button" hidden>הגדרות אתר</button>
           <button class="btn btn-gold" id="addBtn">+ תכשיט חדש</button>
         </div>
       </div>
@@ -93,19 +93,12 @@
   </dialog>
 
 
-  <!-- SITE SETTINGS DIALOG (logo, name, contact) -->
+  <!-- SITE SETTINGS DIALOG (name, contact; logo upload removed on purpose) -->
   <dialog class="dlg" id="setDlg" aria-labelledby="setTitle">
     <form id="setForm" method="dialog">
       <h3 id="setTitle">הגדרות אתר</h3>
-      <div class="edit-grid">
-        <div class="img-box">
-          <img id="logoPreview" alt="תצוגה מקדימה של הלוגו" class="logo-prev" />
-          <label class="btn btn-line upload">העלאת לוגו<input type="file" id="logoFile" accept="image/png,image/svg+xml,image/webp,image/jpeg" hidden /></label>
-          <button class="btn btn-line" type="button" id="logoClear">חזרה ללוגו המקורי</button>
-          <p class="hint">PNG או SVG עם רקע שקוף. הלוגו מוצג בלבן על הסרטון ובשחור בגלילה.</p>
-        </div>
+      <div class="edit-grid" style="grid-template-columns: 1fr">
         <div class="fields">
-          <label>לוגו כטקסט (כשאין תמונה)<input id="s_logo_text" dir="ltr" /></label>
           <div class="two">
             <label>טלפון<input id="s_phone" dir="ltr" inputmode="tel" /></label>
             <label>וואטסאפ (972…)<input id="s_whatsapp" dir="ltr" inputmode="numeric" placeholder="ריק = שיחת טלפון" /></label>
@@ -135,6 +128,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
   <script src="data.js"></script>
   <script src="brands.js"></script>
+  <script src="prospects.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>
