@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-mode="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>הצהרת נגישות</title>
+  <script>
+    (function () {
+      var L = ["he", "en", "ru", "ar"], h = document.documentElement;
+      var q = new URLSearchParams(location.search).get("lang"), s = null;
+      try { s = localStorage.getItem("siteLang"); } catch (e) {}
+      var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+        .map(function (x) { x = String(x).slice(0, 2).toLowerCase(); return x === "iw" ? "he" : x; })
+        .filter(function (x) { return L.indexOf(x) >= 0; })[0];
+      var l = [q, s, nav, "en"].filter(function (x) { return L.indexOf(x) >= 0; })[0];
+      h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
+      h.dataset.mode = localStorage.getItem("luxMode") || "light";
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Heebo:wght@400;700;800&family=Montserrat:wght@400;700;800&family=Noto+Sans+Arabic:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="maison.css" />
+  <style>
+    .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem var(--pad); border-bottom: 1px solid var(--line); }
+    .doc-top .logo { color: var(--ink); }
+    .doc { max-width: 760px; margin: 0 auto; padding: 3.5rem var(--pad) 5rem; }
+    .doc h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: .4rem; }
+    .doc h2 { font-size: 1.15rem; margin: 2.2rem 0 .6rem; }
+    .doc p, .doc li { color: var(--ink); line-height: 1.75; }
+    .doc .upd { color: var(--muted); font-size: .9rem; margin: 0 0 2rem; }
+    .doc ul { padding-inline-start: 1.2rem; }
+    .doc a { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip"></a>
+  <header class="doc-top">
+    <a class="logo" id="logo" href="./"></a>
+    <a href="./" data-t="back"></a>
+  </header>
+  <main class="doc" id="main" tabindex="-1">
+    <h1 data-t="a11yTitle"></h1>
+    <p class="upd" id="upd"></p>
+    <p data-t="a11yIntro"></p>
+    <h2 data-t="a11yLevelH"></h2>
+    <p data-t="a11yLevel"></p>
+    <h2 data-t="a11yDoneH"></h2>
+    <ul id="done"></ul>
+    <h2 data-t="a11yLimitsH"></h2>
+    <p data-t="a11yLimits"></p>
+    <h2 data-t="a11yPlaceH"></h2>
+    <p data-t="a11yPlace"></p>
+    <h2 data-t="a11yContactH"></h2>
+    <p data-t="a11yContactText"></p>
+    <p><a id="tel"></a></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="brands.js"></script>
+  <script>
+    // brand overrides saved by the admin panel (cached by the home page)
+    try {
+      var s = JSON.parse(localStorage.getItem("brand:" + BRAND.id) || "null");
+      if (s) {
+        if (s.phone) BRAND.phone = s.phone;
+        if (s.logo_text) BRAND.logo.text = s.logo_text;
+        if (s.logo_img) BRAND.logo.img = s.logo_img;
+        Object.keys(s.text || {}).forEach(function (l) { BRAND.text[l] = Object.assign(BRAND.text[l] || {}, s.text[l]); });
+      }
+    } catch (e) {}
+  </script>
+  <script src="i18n.js"></script>
+  <script>
+    (function () {
+      var I = I18N, t = I.t, B = BRAND, $ = function (id) { return document.getElementById(id); };
+      I.apply();
+      [].forEach.call(document.querySelectorAll('a[href="./"]'), function (x) { x.href = "./?shop=" + encodeURIComponent(B.id); });
+      document.title = t("a11yTitle") + " · " + t("name");
+      var d = new Date(B.a11yChecked + "T12:00:00");
+      $("upd").textContent = t("a11yUpdated", { date: d.toLocaleDateString(I.lang === "ar" ? "ar-EG" : I.lang, { year: "numeric", month: "long", day: "numeric" }) });
+      $("done").innerHTML = t("a11yDone").map(function (x) { return "<li></li>"; }).join("");
+      [].forEach.call($("done").children, function (li, i) { li.textContent = t("a11yDone")[i]; });
+      var lg = $("logo"); lg.setAttribute("aria-label", t("name"));
+      if (B.logo.img) { var im = new Image(); im.src = B.logo.img; im.alt = ""; im.style.height = "36px"; im.style.width = "auto"; lg.appendChild(im); }
+      else lg.textContent = B.logo.text;
+      $("tel").href = "tel:" + B.phone.replace(/\D/g, ""); $("tel").textContent = B.phone; $("tel").dir = "ltr";
+    })();
+  </script>
+</body>
+</html>
