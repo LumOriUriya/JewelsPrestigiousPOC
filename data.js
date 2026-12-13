@@ -67,3 +67,35 @@ window.PRODUCT_TR = {
     12: ["سوار صلب منحوت", "ذهب أصفر 21 قيراط", "", "جديد"],
   },
 };
+
+// Scroll film (film.js): a 3D-rendered ring, from raw gold to the set diamond. Frames in film/ring/d (3840x2160) and film/ring/m (1080x1920).
+window.FILMS = {
+  ring: { accent: "#E9C987", frames: 240, intro: true,
+    kicker: { he: "האטלייה", en: "The atelier", ru: "Ателье", ar: "الورشة" },
+    title: { he: "ככה נולדת טבעת", en: "How a ring is born", ru: "Как рождается кольцо", ar: "هكذا يُولد الخاتم" },
+    lead: { he: "מגרגרי זהב גולמי ועד היהלום. גללו למטה וצפו.", en: "From raw gold to the diamond. Scroll down and watch.", ru: "От золотого самородка до бриллианта. Листайте вниз и смотрите.", ar: "من الذهب الخام إلى الماسة. مرّروا للأسفل وشاهدوا." },
+    cue: { he: "גללו למטה", en: "Scroll down", ru: "Листайте вниз", ar: "مرّروا للأسفل" },
+    chapters: [
+      { from: 0, to: 0.2, still: 22,
+        tag: { he: "נולדת *מעפר*", en: "Born from *ore*", ru: "Рождена из *руды*", ar: "وُلدت من *الخام*" },
+        name: { he: "זהב גולמי", en: "Raw gold", ru: "Самородное золото", ar: "ذهب خام" },
+        line: { he: "חמישה גרגרי זהב גולמי על קטיפה שחורה. ככה זה מתחיל.", en: "Five nuggets of raw gold on black velvet. This is where it starts.", ru: "Пять самородков золота на чёрном бархате. Так всё начинается.", ar: "خمس قطع من الذهب الخام على مخمل أسود. هكذا تبدأ الحكاية." } },
+      { from: 0.2, to: 0.4, still: 72,
+        tag: { he: "נשפכת *באש*", en: "Poured in *fire*", ru: "Разлита в *огне*", ar: "سُكبت في *النار*" },
+        name: { he: "היתוך", en: "The melt", ru: "Плавка", ar: "الصهر" },
+        line: { he: "הזהב ניתך ונשפך לתבנית הטבעת, לוהט ומאיר.", en: "The gold melts and pours into the ring mould, glowing hot.", ru: "Золото плавится и льётся в форму кольца, раскалённое и светящееся.", ar: "يذوب الذهب ويُسكب في قالب الخاتم، متوهّجًا بالحرارة." } },
+      { from: 0.4, to: 0.6, still: 125,
+        tag: { he: "נוצקת *בזהב*", en: "Cast in *gold*", ru: "Отлита в *золоте*", ar: "صُبّت في *الذهب*" },
+        name: { he: "היציקה", en: "The cast", ru: "Отливка", ar: "الصبّ" },
+        line: { he: "הטבעת מתקררת, יוצאת מהתבנית ונעמדת לראשונה.", en: "The ring cools, leaves the mould and stands up for the first time.", ru: "Кольцо остывает, выходит из формы и впервые встаёт.", ar: "يبرد الخاتم، يخرج من القالب ويقف للمرة الأولى." } },
+      { from: 0.6, to: 0.8, still: 172,
+        tag: { he: "מלוטשת *ביד*", en: "Polished by *hand*", ru: "Отполирована *вручную*", ar: "صُقلت *باليد*" },
+        name: { he: "הליטוש", en: "The polish", ru: "Полировка", ar: "الصقل" },
+        line: { he: "משטח מט הופך למראה. כל פס אור עובר על הזהב ביד.", en: "A matte surface turns into a mirror. Every line of light is worked into the gold by hand.", ru: "Матовая поверхность становится зеркалом. Каждый блик наносится на золото вручную.", ar: "يتحوّل السطح المطفأ إلى مرآة. كل خطّ ضوء يُصقل في الذهب باليد." } },
+      { from: 0.8, to: 1, still: 236,
+        tag: { he: "משובצת *באור*", en: "Set with *light*", ru: "Оправлена *светом*", ar: "رُصّعت *بالنور*" },
+        name: { he: "השיבוץ", en: "The setting", ru: "Оправа", ar: "الترصيع" },
+        line: { he: "ארבע שיניים מחזיקות יהלום אחד. הטבעת מוכנה.", en: "Four prongs hold one diamond. The ring is ready.", ru: "Четыре крапана держат один бриллиант. Кольцо готово.", ar: "أربعة أسنان تمسك ماسة واحدة. الخاتم جاهز." } }
+    ],
+    cta: { href: "#boutique", key: "toBook" } }
+};
