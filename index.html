@@ -24,6 +24,7 @@
   </script>
   <link href="fonts/index.css" rel="stylesheet" />
   <link rel="stylesheet" href="maison.css?v=20261217b" />
+  <link rel="stylesheet" href="configurator.css?v=1" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
@@ -184,6 +185,33 @@
       </div>
     </section>
 
+    <!-- RING CONFIGURATOR: hidden until every image in configurator.js exists -->
+    <section class="cfg" id="create" aria-labelledby="hCfg" hidden>
+      <div class="cfg-stage">
+        <img class="cfg-img" id="cfgImg" alt="" decoding="async" />
+        <img class="cfg-img cfg-next" id="cfgNext" alt="" aria-hidden="true" decoding="async" />
+      </div>
+      <div class="cfg-panel">
+        <h2 id="hCfg" data-t="cfgTitle">הטבעת שלך, בשלושה צעדים</h2>
+        <p class="cfg-lead" data-t="cfgLead"></p>
+        <fieldset class="cfg-step"><legend data-t="cfgStep1">מתכת</legend>
+          <label class="cfg-opt"><input type="radio" name="cfgMetal" value="yellow" checked /><i class="sw sw-yellow" aria-hidden="true"></i><span data-t="cfgYellow">זהב צהוב</span></label>
+          <label class="cfg-opt"><input type="radio" name="cfgMetal" value="white" /><i class="sw sw-white" aria-hidden="true"></i><span data-t="cfgWhite">זהב לבן</span></label>
+          <label class="cfg-opt"><input type="radio" name="cfgMetal" value="rose" /><i class="sw sw-rose" aria-hidden="true"></i><span data-t="cfgRose">זהב אדום</span></label>
+        </fieldset>
+        <fieldset class="cfg-step"><legend data-t="cfgStep2">שורת אבנים</legend>
+          <label class="cfg-opt"><input type="radio" name="cfgSide" value="pave" checked /><span data-t="cfgPave">עם אבנים בצד</span></label>
+          <label class="cfg-opt"><input type="radio" name="cfgSide" value="plain" /><span data-t="cfgPlain">בלי אבנים בצד</span></label>
+        </fieldset>
+        <fieldset class="cfg-step"><legend data-t="cfgStep3">צורת היהלום</legend>
+          <label class="cfg-opt"><input type="radio" name="cfgCut" value="round" checked /><span data-t="cfgRound">עגול</span></label>
+          <label class="cfg-opt"><input type="radio" name="cfgCut" value="oval" /><span data-t="cfgOval">אובלי</span></label>
+          <label class="cfg-opt"><input type="radio" name="cfgCut" value="pear" /><span data-t="cfgPear">טיפה</span></label>
+        </fieldset>
+        <a class="btn" id="cfgCta" href="#boutique" data-t="cfgCta">לתיאום פגישה על הטבעת הזאת</a>
+      </div>
+    </section>
+
     <!-- EDITORIAL: BESPOKE -->
     <section class="feature dark" id="bespoke" aria-labelledby="hBespoke" data-sparkle="30" data-tone="dark" data-focus=".35,.4" data-mfocus=".5,.35">
       <img id="bespokeImg" alt="" data-ta="alt:bespokeAlt" loading="lazy" />
@@ -275,6 +303,7 @@
   <script src="maison.js?v=20261217"></script>
   <script src="sparkle.js"></script>
   <script src="film.js?v=20261217b" defer></script>
+  <script src="configurator.js?v=1" defer></script>
   <script src="lenis.min.js" defer></script>
   <script src="smooth.js?v=20261217" defer></script>
 </body>

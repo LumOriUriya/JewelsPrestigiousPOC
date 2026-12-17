@@ -1,0 +1,28 @@
+/* Ring configurator: big photo on one side, three quiet steps on the other (inline-start in RTL). */
+.cfg { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 1.55fr); min-height: min(92vh, 980px); background: var(--tile); }
+.cfg[hidden] { display: none; }
+.cfg-stage { position: relative; overflow: hidden; order: 2; }
+.cfg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.cfg-next { opacity: 0; transition: opacity .42s cubic-bezier(0.23, 1, 0.32, 1); }
+.cfg.swap .cfg-next { opacity: 1; }
+.cfg-panel { order: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.6rem; padding: clamp(2rem, 5vw, 5rem) var(--pad); }
+.cfg-panel h2 { font: 400 clamp(2rem, 3.4vw, 3.2rem)/1.05 var(--serif); margin: 0; }
+.cfg-lead { color: var(--muted); max-width: 34ch; margin: 0; line-height: 1.6; }
+.cfg-step { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .55rem; }
+.cfg-step legend { font: 600 .82rem/1 var(--he); color: var(--muted); margin-bottom: .7rem; padding: 0; }
+.cfg-opt { position: relative; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.05rem; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font: 500 .9rem/1 var(--he); transition: border-color .2s, background .2s, transform .16s cubic-bezier(0.23, 1, 0.32, 1); }
+.cfg-opt:active { transform: scale(.97); }
+.cfg-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.cfg-opt:has(input:checked) { border-color: var(--ink); background: var(--bg); }
+.cfg-opt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sw { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.sw-yellow { background: linear-gradient(135deg, #f6dc94, #c99a3c); }
+.sw-white { background: linear-gradient(135deg, #f4f4f2, #b9bbbd); }
+.sw-rose { background: linear-gradient(135deg, #f3c4ae, #c07d64); }
+.cfg-panel .btn { align-self: flex-start; margin-top: .4rem; }
+@media (max-width: 860px) {
+  .cfg { grid-template-columns: 1fr; min-height: 0; }
+  .cfg-stage { order: 1; aspect-ratio: 4 / 5; }
+  .cfg-panel { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .cfg-next, .cfg-opt { transition: none; } }
