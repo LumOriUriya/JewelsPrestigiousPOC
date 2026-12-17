@@ -72,7 +72,7 @@
   // ---------- mode ----------
   $("modeBtn").onclick = () => {
     const m = root.dataset.mode === "dark" ? "light" : "dark";
-    root.dataset.mode = m; localStorage.setItem("luxMode", m);
+    root.dataset.mode = m; localStorage.setItem("luxTheme", m);
     dispatchEvent(new Event("themechange"));
   };
 
@@ -160,11 +160,12 @@
   })();
 
   // ---------- categories ----------
-  const CATS5 = [...CATS.map((c) => [c, t(c), B.images.cats[c]]), ["rings", t("bridal"), B.images.cats.bridal]];
-  $("cats").innerHTML = CATS5.map(([c, l, img]) => `
+  // four large tiles (engagement lives in the worlds mosaic below), numbered like chapters
+  $("cats").innerHTML = CATS.map((c, i) => `
     <a class="cat reveal" href="#collection" data-cat="${c}">
-      <div class="cat-media"><img src="${asset(img)}" alt="" loading="lazy" /></div>
-      <span class="cat-name">${esc(l)}</span>
+      <div class="cat-media"><img src="${asset(B.images.cats[c])}" alt="" loading="lazy" /></div>
+      <span class="cat-no" aria-hidden="true">0${i + 1}</span>
+      <span class="cat-name">${esc(t(c))}</span>
     </a>`).join("");
 
   // ---------- products (catalog is in Hebrew; translations by id from brand.js) ----------

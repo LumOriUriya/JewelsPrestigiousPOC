@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-mode="light">
+<html lang="he" dir="rtl" data-mode="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,7 +15,7 @@
         .filter(function (x) { return L.indexOf(x) >= 0; })[0];
       var l = [q, s, nav, "en"].filter(function (x) { return L.indexOf(x) >= 0; })[0];
       h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
-      h.dataset.mode = localStorage.getItem("luxMode") || "light";
+      h.dataset.mode = localStorage.getItem("luxTheme") || "dark";
     })();
   </script>
   <link href="fonts/accessibility.css" rel="stylesheet" />

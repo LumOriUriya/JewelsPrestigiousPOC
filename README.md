@@ -9,7 +9,8 @@ Luxury jewelry showcase (monochrome editorial, interactive hero film) by Lumou. 
 - Accessibility statement: `accessibility.html`. One button pauses all motion.
 
 ## Credits
-- Product and store photos: [Pexels](https://www.pexels.com) (Pexels License), placeholders until each shop sends its own.
+- Every image is product-only (no people). Per-image source, author and licence: [CREDITS.md](CREDITS.md).
+- Benchmark of the world's top jewelry sites: [research/luxury-benchmark.md](research/luxury-benchmark.md).
 - Logos: original proposals by Lumou.
 - Fonts: Google Fonts (OFL).
 - Prices, product names and opening hours are demo values.
