@@ -501,3 +501,4 @@ html[lang="he"] .btn, html[lang="he"] .badge, html[lang="he"] .announce > span {
 /* no single-word last lines */
 p { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
+.cfg-lead, .sec-head .aside { text-wrap: balance; }
