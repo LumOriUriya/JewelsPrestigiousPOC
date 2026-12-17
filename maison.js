@@ -44,7 +44,8 @@
     I.apply();
     document.title = `${t("name")} · ${t("city")}`;
     const lg = $("logo");
-    lg.setAttribute("aria-label", t("name"));
+    // the accessible name starts with the visible logo text (WCAG 2.5.3)
+    lg.setAttribute("aria-label", !B.logo.img && B.logo.text && !t("name").toLowerCase().includes(B.logo.text.toLowerCase()) ? `${B.logo.text} · ${t("name")}` : t("name"));
     lg.innerHTML = B.logo.img ? `<img src="${esc(B.logo.img)}" alt="" />` : `<span>${esc(B.logo.text)}</span>`;
     lg.classList.toggle("has-img", !!B.logo.img);
     $("ftrLogo").innerHTML = B.logo.img ? `<img src="${esc(B.logo.img)}" alt="" />` : esc(B.logo.text);
