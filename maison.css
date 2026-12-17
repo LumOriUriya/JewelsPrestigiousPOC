@@ -307,6 +307,11 @@ main:focus { outline: none; }
 [data-motion="off"] .reveal, [data-motion="off"] .hero-copy > * { opacity: 1; transform: none; animation: none; }
 [data-motion="off"] .feature-copy.reveal { transform: translateY(-50%); }
 html[data-motion="off"] { scroll-behavior: auto; }
+/* Lenis (smooth.js) */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 /* ---------- logo (text or uploaded image) + language picker ---------- */
 .logo.has-img img { height: 48px; width: auto; max-width: 220px; object-fit: contain; }
@@ -359,6 +364,11 @@ html[lang="he"] .fch-p, html[lang="ar"] .fch-p { font-style: normal; font-size: 
 .film-load { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: 2px; margin: 0; transition: opacity .6s; }
 .film-load i { display: block; height: 100%; background: var(--fgold); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
 .film.ready .film-load { opacity: 0; }
+.hdr.on-ivory { background: rgba(233,224,210,.62); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); color: #2B241C; box-shadow: none; }
+.hdr.on-ivory::before { opacity: 0; }
+.hdr.on-ivory .util { height: 0; opacity: 0; }
+.hdr.on-ivory .logo.has-img img { filter: none; }
+.hdr.on-ivory :focus-visible { outline-color: #2B241C; box-shadow: 0 0 0 2px #E9E0D2; }
 .film-flat { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* phones and portrait tablets: the clip sits on top, the words below it */
 @media (max-aspect-ratio: 62/100) {
