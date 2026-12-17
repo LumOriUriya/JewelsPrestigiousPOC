@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-mode="light">
+<html lang="he" dir="rtl" data-mode="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -17,7 +17,7 @@
       var l = [q, s, nav, "en"].filter(function (x) { return L.indexOf(x) >= 0; })[0];
       if (q && L.indexOf(q) >= 0) try { localStorage.setItem("siteLang", q); } catch (e) {}
       h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
-      h.dataset.mode = localStorage.getItem("luxMode") || "light";
+      h.dataset.mode = localStorage.getItem("luxTheme") || "dark";
       var m = localStorage.getItem("siteMotion");
       h.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
     })();
@@ -59,7 +59,6 @@
         <a href="#collection" data-cat="bracelets" data-t="bracelets">צמידים</a>
         <a href="#bridal" data-t="bridalShort">אירוסין</a>
         <a href="#bespoke" data-t="bespoke">עיצוב אישי</a>
-        <a href="gold/" data-t="goldLook">זהב מותך</a>
         <a href="#boutique" data-t="boutique">הבוטיק</a>
       </nav>
       <div class="tools">
@@ -88,7 +87,6 @@
     <a href="#collection" data-cat="bracelets" data-t="bracelets">צמידים</a>
     <a href="#bridal" data-t="bridal">אירוסין ונישואין</a>
     <a href="#bespoke" data-t="bespoke">עיצוב אישי</a>
-    <a href="gold/" data-t="goldLook">זהב מותך</a>
     <a href="#boutique" data-t="boutique">הבוטיק</a>
     <a class="small" href="admin.html" data-t="adminLogin">כניסת מנהל</a>
   </nav>
@@ -153,7 +151,7 @@
       <img id="giftsImg" alt="" data-ta="alt:giftsAlt" loading="lazy" />
       <div class="feature-shade"></div>
       <div class="feature-copy reveal">
-        <h2 id="hGifts" data-t="giftsTitle">מתנות עד ₪2,000</h2>
+        <h2 id="hGifts" data-t="giftsTitle">מתנות לרגעים גדולים</h2>
         <p data-t="giftsText"></p>
         <div class="btns">
           <a class="btn light" href="#collection" data-cat="necklaces" data-t="necklaces">שרשראות</a>

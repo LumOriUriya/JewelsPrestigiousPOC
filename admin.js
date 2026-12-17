@@ -24,7 +24,7 @@
     const email = data.session?.user?.email?.toLowerCase();
     if (email && email !== ADMIN_EMAIL) {
       await sb.auth.signOut();
-      $("loginMsg").textContent = `${email} לא מורשה. הכניסה רק עם LumOriUriya@gmail.com.`;
+      $("loginMsg").textContent = `${email} לא מורשה לניהול האתר.`;
       return route();
     }
     $("loginView").hidden = !!email;
@@ -68,19 +68,44 @@
     rows = data;
     const live = rows.filter((r) => r.active).length;
     $("countLine").textContent = `${rows.length} תכשיטים · ${live} מוצגים באתר`;
-    $("list").innerHTML = rows.length ? rows.map((r) => `
-      <div class="row" data-id="${r.id}">
-        <img src="${esc(r.img)}" alt="" loading="lazy" />
-        <div><b>${esc(r.name)}</b><small>${esc(r.metal)}${r.stone ? " · " + esc(r.stone) : ""}</small></div>
-        <span class="hide-sm muted">${CAT[r.category] || ""}</span>
-        <span class="price">${ils(r.price)}</span>
-        <span class="hide-sm muted">${esc(r.tag)}</span>
-        <span class="pill ${r.active ? "on" : "off"}">${r.active ? "מוצג" : "מוסתר"}</span>
-      </div>`).join("") : `<p class="empty">אין עדיין תכשיטים. לחצו על "תכשיט חדש".</p>`;
+    renderList();
   }
+  // filters: free text + category + state. Each card is a real button (keyboard + screen reader).
+  const filt = { q: "", cat: "all", state: "all" };
+  const chip = (group, id, label, n) =>
+    `<button type="button" class="chip${filt[group] === id ? " on" : ""}" data-g="${group}" data-id="${id}" aria-pressed="${filt[group] === id}">${esc(label)}<span>${n}</span></button>`;
+  function renderList() {
+    const q = filt.q.trim().toLowerCase();
+    const byQ = rows.filter((r) => !q || [r.name, r.metal, r.stone, r.tag].some((x) => (x || "").toLowerCase().includes(q)));
+    const byCat = byQ.filter((r) => filt.cat === "all" || r.category === filt.cat);
+    const list = byCat.filter((r) => filt.state === "all" || (filt.state === "on") === !!r.active);
+    $("catChips").innerHTML = chip("cat", "all", "הכל", byQ.length) +
+      Object.keys(CAT).map((k) => chip("cat", k, CAT[k], byQ.filter((r) => r.category === k).length)).join("");
+    $("stateChips").innerHTML = chip("state", "all", "כל המצבים", byCat.length) +
+      chip("state", "on", "מוצג", byCat.filter((r) => r.active).length) + chip("state", "off", "מוסתר", byCat.filter((r) => !r.active).length);
+    $("listStatus").textContent = `${list.length} תכשיטים מוצגים ברשימה`;
+    $("list").innerHTML = !rows.length ? `<p class="empty">אין עדיין תכשיטים. לחצו על "תכשיט חדש".</p>`
+      : !list.length ? `<p class="empty">לא נמצאו תכשיטים לסינון הזה.</p>`
+      : list.map((r) => `
+      <button type="button" class="item${r.active ? "" : " is-off"}" data-id="${r.id}" aria-label="עריכת ${esc(r.name)}">
+        <span class="item-media"><img src="${esc(r.img)}" alt="" loading="lazy" /><span class="pill ${r.active ? "on" : "off"}">${r.active ? "מוצג" : "מוסתר"}</span></span>
+        <span class="item-body">
+          <span class="item-cat">${esc(CAT[r.category] || "")}${r.tag ? " · " + esc(r.tag) : ""}</span>
+          <b>${esc(r.name)}</b>
+          <small>${esc(r.metal)}${r.stone ? " · " + esc(r.stone) : ""}</small>
+          <span class="price">${ils(r.price)}</span>
+        </span>
+      </button>`).join("");
+  }
+  $("q").oninput = (e) => { filt.q = e.target.value; renderList(); };
+  document.querySelector(".tools").onclick = (e) => {
+    const c = e.target.closest(".chip");
+    if (!c) return;
+    filt[c.dataset.g] = c.dataset.id; renderList();
+  };
   $("list").onclick = (e) => {
-    const row = e.target.closest(".row");
-    if (row) openEdit(rows.find((r) => r.id === +row.dataset.id));
+    const it = e.target.closest(".item");
+    if (it) openEdit(rows.find((r) => r.id === +it.dataset.id));
   };
 
   // ---------- edit ----------
