@@ -133,3 +133,4 @@ input[readonly] { opacity: .7; }
   .langs, .two { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .item, .chip { transition: none; } .item:active { transform: none; } }
+.top-title { font: 400 1rem var(--sans); margin: 0; }
