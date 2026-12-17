@@ -78,6 +78,10 @@
   document.querySelectorAll("[data-img]").forEach((im) => (im.src = asset(B.images.mosaic[+im.dataset.img])));
   renderBrand();
 
+  // ---------- fonts: the header and hero words show once the web fonts are in (or after 1 s), so nothing shifts ----------
+  void document.body.offsetHeight; // lay out now so the font requests start before fonts.ready is read
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1000))]).then(() => root.classList.remove("fl"));
+
   // ---------- mode ----------
   $("modeBtn").onclick = () => {
     const m = root.dataset.mode === "dark" ? "light" : "dark";
@@ -188,7 +192,7 @@
   const card = (p) => `
     <article class="card reveal" data-id="${p.id}">
       <div class="card-media">${p.tag ? `<span class="badge"${heAttr(p)}>${esc(p.tag)}</span>` : ""}<img src="${esc(asset(p.img))}" alt="" loading="lazy" /></div>
-      <div class="card-info"><div><h3><button class="card-link" type="button"${heAttr(p)}>${esc(p.name)}</button></h3><span class="mat"${heAttr(p)}>${esc(p.metal)}</span></div><span class="price">${ils(p.price)}</span></div>
+      <div class="card-info"><div><h3><button class="card-link" type="button"${heAttr(p)}>${esc(p.name)}</button></h3><span class="mat"${heAttr(p)}>${esc(p.metal)}</span></div><span class="price"><bdi dir="ltr">${ils(p.price)}</bdi></span></div>
     </article>`;
   function renderRail() {
     const picks = products.filter((p) => p.tag).concat(products.filter((p) => !p.tag)).slice(0, 8);
@@ -236,7 +240,7 @@
     $("pdImg").src = asset(p.img); $("pdImg").alt = p.name;
     $("pdCat").textContent = t("catK_" + p.cat);
     $("pdName").textContent = p.name; p.he ? $("pdName").setAttribute("lang", "he") : $("pdName").removeAttribute("lang");
-    $("pdPrice").textContent = ils(p.price);
+    $("pdPrice").innerHTML = `<bdi dir="ltr">${ils(p.price)}</bdi>`; // the price stays one LTR run inside he/ar text
     $("pdSpecs").innerHTML = [[t("pdCategory"), t(p.cat)], [t("pdMetal"), p.metal], p.stone && [t("pdStones"), p.stone], [t("pdCert"), t("pdCertVal")], [t("pdAvail"), t("availVal")]]
       .filter(Boolean).map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("");
     const ct = contact(t("waProduct", { p: p.name, price: ils(p.price) }));
@@ -267,7 +271,7 @@
       const p = byId(h.dataset.pid);
       if (!p) return;
       h.querySelector("b").textContent = p.name;
-      h.querySelector("small").textContent = `${p.metal} · ${ils(p.price)} · ${t("discover")}`;
+      h.querySelector("small").innerHTML = `${esc(p.metal)} · <bdi dir="ltr">${ils(p.price)}</bdi> · ${esc(t("discover"))}`;
       h.setAttribute("aria-label", t("hotspot", { p: p.name }));
     });
   }

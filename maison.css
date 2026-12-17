@@ -478,3 +478,9 @@ h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: 0; }
 .card-info > div { min-width: 0; }
 /* the hero's bottom fades into the header colour: a solid band for the last 24 px, so no sparkle strip shows under the header */
 .hero::after { height: 64px; background: linear-gradient(to bottom, transparent, var(--hdr-solid) 62%); }
+/* promo bar: arrows are 24 px targets and the bar is wide enough for the longest message (ru), so links never touch the arrows */
+.promo-arw { min-width: 24px; min-height: 24px; display: inline-grid; place-items: center; }
+.announce { min-width: 520px; }
+@media (max-width: 1180px) { .announce { min-width: 512px; } }
+/* fonts loading (html.fl, removed by maison.js within 1 s): hidden text cannot shift, so the font swap adds no CLS */
+html.fl .hdr, html.fl .hero-copy, html.fl .vctls { visibility: hidden; }
