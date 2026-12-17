@@ -88,7 +88,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
 .hero:hover .glow { opacity: 1; }
 .hotspot { position: absolute; z-index: 4; width: 34px; height: 34px; margin: -17px 0 0 -17px; left: 0; top: 0; display: grid; place-items: center; cursor: pointer; transition: opacity .5s; }
 .hotspot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.85); animation: ping 2.4s var(--ease) infinite; }
-.hotspot::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 3px rgba(255,230,180,.8); transition: transform .35s var(--ease); }
+.hotspot::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.45); transition: transform .35s var(--ease); }
 @keyframes ping { 0% { transform: scale(.55); opacity: 1; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
 .hotspot:hover::after, .hotspot.near::after { transform: scale(1.5); }
 .hs-label { position: absolute; inset-inline-start: 46px; top: 50%; transform: translate(8px, -50%); white-space: nowrap; background: rgba(255,255,255,.96); color: #000; padding: .55rem .9rem; font: 500 .8rem/1.3 var(--he); opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s var(--ease); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
@@ -484,3 +484,20 @@ h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: 0; }
 @media (max-width: 1180px) { .announce { min-width: 512px; } }
 /* fonts loading (html.fl, removed by maison.js within 1 s): hidden text cannot shift, so the font swap adds no CLS */
 html.fl .hdr, html.fl .hero-copy, html.fl .vctls { visibility: hidden; }
+
+/* ===== legibility pass (Impeccable lint, Dec 2026) ===== */
+/* announcement bar: 13px, tracking tightened */
+.announce > span { font-size: 13px; letter-spacing: .02em; }
+@media (max-width: 980px) { .announce { min-width: 0; } .announce > span { font-size: 13px; line-height: 1.15; padding-inline: 4px; } }
+/* buttons and catalogue badges: 12px+ and calm tracking (0 in Hebrew/Arabic) */
+.btn { letter-spacing: .02em; }
+.badge { font-size: 12px; letter-spacing: .02em; padding: .32rem .6rem; }
+html[lang="he"] .btn, html[lang="he"] .badge, html[lang="he"] .announce > span { letter-spacing: 0; }
+/* film stage index 01–05: never under 12px, on a solid ivory pill */
+.film-dots { background: #E9E0D2; }
+.film-dots button { font-size: max(12px, calc(12 * var(--u))); letter-spacing: .14em; }
+@media (max-width: 900px) { .film-dots button { font-size: 12px; } }
+@media (max-aspect-ratio: 85/100) { .film-dots button { font-size: 12px; } }
+/* no single-word last lines */
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
