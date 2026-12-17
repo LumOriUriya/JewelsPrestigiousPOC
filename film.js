@@ -11,6 +11,7 @@
   var motionOn = function () { return H.getAttribute("data-motion") !== "off"; };
   var tr = function (o) { if (!o) return ""; if (typeof o === "string") return o; return o[H.lang] || o.he || o.en || ""; };
   var pad2 = function (i) { return String(i).padStart(2, "0"); };
+  var pad3 = function (i) { return String(i).padStart(3, "0"); };
   var XF = 0.22, BG = "#E9E0D2";
 
   function Film(sec) {
@@ -22,18 +23,39 @@
     var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); } };
 
     function pickSet() { return innerWidth / innerHeight < 0.62 ? "m" : "d"; }
-    function src(k, i) { return ROOT + "film/" + id + "/" + set + "/" + (k + 1) + "_" + pad2(i + 1) + ".webp"; }
+    function src(k, i) { return ROOT + "film/" + id + "/" + set + "/" + (k + 1) + "_" + pad3(i + 1) + ".webp"; }
     function load() {
       var s = pickSet();
       if (!want || s === set) return;
       set = s; loaded = 0; img = [];
       for (var k = 0; k < N; k++) img.push(new Array(NF));
-      // coarse first (every 8th frame of every clip, clip 1 first), then finer, so a fast scroll always has a picture
-      var order = [], seen = {};
-      [12, 6, 3, 1].forEach(function (st) { for (var k = 0; k < N; k++) for (var i = 0; i < NF; i += st) { var key = k * 100 + i; if (!seen[key]) { seen[key] = 1; order.push([k, i]); } } if (st === 12 && !seen[NF - 1]) { for (var kk = 0; kk < N; kk++) { order.push([kk, NF - 1]); seen[kk * 100 + NF - 1] = 1; } } });
-      var mySet = set, active = 0, total = order.length;
+      // progressive: one frame a second of every clip first, then finer passes; inside a pass the clip nearest the scroll comes first
+      var passes = [], seen = {}, total = 0;
+      [24, 12, 6, 3, 1].forEach(function (st) {
+        var pass = [];
+        for (var k = 0; k < N; k++) {
+          var lst = [];
+          for (var i = 0; i < NF; i += st) if (!seen[k * 1000 + i]) { seen[k * 1000 + i] = 1; lst.push(i); }
+          if (st === 24 && !seen[k * 1000 + NF - 1]) { seen[k * 1000 + NF - 1] = 1; lst.push(NF - 1); }
+          pass.push(lst); total += lst.length;
+        }
+        passes.push(pass);
+      });
+      var mySet = set, active = 0;
+      function pick() {
+        while (passes.length) {
+          var pass = passes[0], c = clamp(Math.floor(Math.max(0, pS) * N), 0, N - 1);
+          for (var d = 0; d < N; d++) {
+            var ks = d === 0 ? [c] : [c + d, c - d];
+            for (var j = 0; j < ks.length; j++) { var kk = ks[j]; if (kk >= 0 && kk < N && pass[kk].length) return [kk, pass[kk].shift()]; }
+          }
+          passes.shift();
+        }
+        return null;
+      }
       (function next() {
-        while (active < 6 && order.length) {
+        var ki;
+        while (active < 6 && (ki = pick())) {
           (function (ki) {
             var im = new Image(); active++; im.decoding = "async";
             im.onload = function () {
@@ -45,7 +67,7 @@
             };
             im.onerror = function () { active--; next(); };
             im.src = src(ki[0], ki[1]);
-          })(order.shift());
+          })(ki);
         }
       })();
     }
@@ -110,6 +132,9 @@
     function tick(now) {
       var r = sec.getBoundingClientRect();
       visible = !(r.bottom < -50 || r.top > innerHeight + 50);
+      // the site header turns light while it sits over the ivory film, and dark again after it
+      var hdr = $(".hdr"), dr = $("#drawer");
+      if (hdr) hdr.classList.toggle("on-ivory", r.top <= hdrH * 0.5 && r.bottom > hdrH && !(dr && dr.classList.contains("open")));
       if (!visible) return false;
       var p = progress();
       if (pS < 0) pS = p;
@@ -140,7 +165,7 @@
     function jump(k) {
       var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
       var target = scrollY + r.top + span * ((k + (k ? 0.08 : 0.01)) / N);
-      scrollTo({ top: target, behavior: motionOn() ? "smooth" : "auto" });
+      if (window.__lenis) window.__lenis.scrollTo(target); else scrollTo({ top: target, behavior: motionOn() ? "smooth" : "auto" });
     }
     function render() {
       chs.innerHTML = ""; dotsOl.innerHTML = ""; chEls = []; dots = [];
@@ -163,7 +188,7 @@
       var list = $(".film-flat ol", sec); list.innerHTML = "";
       F.chapters.forEach(function (C, k) {
         var li = document.createElement("li"), im = document.createElement("img"), h3 = document.createElement("h3"), p = document.createElement("p");
-        im.src = ROOT + "film/" + id + "/d/" + (k + 1) + "_" + pad2(C.still) + ".webp"; im.alt = ""; im.loading = "lazy"; im.width = 1600; im.height = 900;
+        im.src = ROOT + "film/" + id + "/d/" + (k + 1) + "_" + pad3(C.still) + ".webp"; im.alt = ""; im.loading = "lazy"; im.width = 1600; im.height = 900;
         h3.textContent = tr(C.h).replace(/<br>/g, " "); p.textContent = tr(C.p);
         li.appendChild(im); li.appendChild(h3); li.appendChild(p); list.appendChild(li);
       });
@@ -189,7 +214,8 @@
     films.forEach(function (f) { io.observe(f.sec); });
     addEventListener("scroll", kick, { passive: true });
     addEventListener("resize", function () { films.forEach(function (f) { f.resize(); }); kick(); });
-    addEventListener("motionchange", function () { films.forEach(function (f) { if (motionOn()) { f.wake(); f.resize(); } }); kick(); });
+    addEventListener("motionchange", function () {
+      if (!motionOn()) { var h = $(".hdr"); if (h) h.classList.remove("on-ivory"); } films.forEach(function (f) { if (motionOn()) { f.wake(); f.resize(); } }); kick(); });
     kick();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

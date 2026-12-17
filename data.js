@@ -57,25 +57,25 @@ window.PRODUCT_TR = {
 };
 
 // Scroll film (film.js): five short photographic clips of a ring being made, on warm ivory (used with permission, see CREDITS.md).
-// Frames at 12 fps: film/ring/d/<clip>_<nn>.webp (1600x900) and film/ring/m/<clip>_<nn>.webp (720x900 phone crop).
+// Frames at 24 fps: film/ring/d/<clip>_<nnn>.webp (1600x900) and film/ring/m/<clip>_<nnn>.webp (720x900 phone crop).
 window.FILMS = {
-  ring: { clips: 5, frames: 61, fps: 12, fx: [0.62, 0.62, 0.6, 0.62, 0.62],
+  ring: { clips: 5, frames: 121, fps: 24, fx: [0.62, 0.62, 0.6, 0.62, 0.62],
     title: { he: "ככה נולדת טבעת", en: "How a ring is born", ru: "Как рождается кольцо", ar: "هكذا يُولد الخاتم" },
     hint: { he: "גללו", en: "Scroll", ru: "Листайте", ar: "مرّروا" },
     chapters: [
-      { still: 30,
+      { still: 60,
         h: { he: "קודם<br>האבן.", en: "The stone<br>comes first.", ru: "Сначала<br>камень.", ar: "الحجر<br>أولًا." },
         p: { he: "הכול מתחיל ביהלום אחד, שמסובבים מול האור עד שהוא הנכון.", en: "It starts with one diamond, turned in the light until it is the one.", ru: "Всё начинается с одного бриллианта: его поворачивают к свету, пока не найдут тот самый.", ar: "كل شيء يبدأ بماسة واحدة، نقلّبها في الضوء حتى نجد الماسة المناسبة." } },
-      { still: 40,
+      { still: 80,
         h: { he: "זהב<br>אל האש.", en: "Gold<br>to the fire.", ru: "Золото<br>в огонь.", ar: "الذهب<br>إلى النار." },
         p: { he: "גרגרי זהב טהור מתחממים לאט, עד שהם זורמים כמו דבש.", en: "Grains of pure gold, warmed slowly until they run like honey.", ru: "Зёрна чистого золота нагревают медленно, пока они не потекут, как мёд.", ar: "حبيبات من الذهب الخالص تُسخَّن ببطء حتى تسيل كالعسل." } },
-      { still: 40,
+      { still: 80,
         h: { he: "יציקה<br>אחת.", en: "One<br>pour.", ru: "Одна<br>заливка.", ar: "صبّة<br>واحدة." },
         p: { he: "הזהב הנוזל ממלא תבנית שנוצרה לטבעת הזאת בלבד.", en: "The molten gold fills a mould made for this ring alone.", ru: "Расплавленное золото заполняет форму, созданную только для этого кольца.", ar: "الذهب المنصهر يملأ قالبًا صُنع لهذا الخاتم وحده." } },
-      { still: 58,
+      { still: 116,
         h: { he: "אל המים<br>הקרים.", en: "Into<br>cold water.", ru: "В холодную<br>воду.", ar: "إلى الماء<br>البارد." },
         p: { he: "נשיפה של אדים, והלהט נרגע לזהב.", en: "A breath of steam, and the glow settles into gold.", ru: "Облачко пара, и жар успокаивается в золоте.", ar: "نفحة بخار، ويهدأ التوهّج ليصير ذهبًا." } },
-      { still: 61,
+      { still: 121,
         h: { he: "ארבע שיניים,<br>יהלום אחד.", en: "Four claws,<br>one diamond.", ru: "Четыре крапана,<br>один бриллиант.", ar: "أربعة مخالب،<br>ماسة واحدة." },
         p: { he: "האבן משובצת. הטבעת שלכם.", en: "The stone is set. The ring is yours.", ru: "Камень закреплён. Кольцо ваше.", ar: "رُصّعت الماسة. الخاتم لكم." } }
     ] }

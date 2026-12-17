@@ -23,4 +23,8 @@ Each image below was cropped and resized for the site; changes are listed per im
 
 ## Scroll film
 
-`film/ring/*` (the atelier film, five clips: stone, melt, cast, quench, set): made by a friend of Lumou for this demo and **used with permission**. Cut into 12 fps webp frames (1600x900, plus a 720x900 phone crop). The clips' original text and brand are not used; the stage lines are Lumou's own.
+`film/ring/*` (the atelier film, five clips: stone, melt, cast, quench, set): made by a friend of Lumou for this demo and **used with permission**. Cut into 24 fps webp frames (1600x900, plus a 720x900 phone crop). The clips' original text and brand are not used; the stage lines are Lumou's own.
+
+## Code
+
+`lenis.min.js`: [Lenis](https://github.com/darkroomengineering/lenis) 1.1.13 by darkroom.engineering, MIT License (smooth wheel scrolling, `smooth.js`).

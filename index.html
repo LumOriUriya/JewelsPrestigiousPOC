@@ -23,7 +23,7 @@
     })();
   </script>
   <link href="fonts/index.css" rel="stylesheet" />
-  <link rel="stylesheet" href="maison.css?v=20261217" />
+  <link rel="stylesheet" href="maison.css?v=20261217b" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
@@ -79,7 +79,7 @@
   </header>
 
   <!-- MOBILE MENU -->
-  <nav class="drawer" id="drawer" data-ta="aria-label:menu" aria-label="תפריט">
+  <nav class="drawer" id="drawer" data-lenis-prevent data-ta="aria-label:menu" aria-label="תפריט">
     <a href="#collection" data-cat="all" data-t="gifts">מתנות</a>
     <a href="#collection" data-cat="rings" data-t="rings">טבעות</a>
     <a href="#collection" data-cat="necklaces" data-t="necklaces">שרשראות</a>
@@ -254,7 +254,7 @@
   </footer>
 
   <!-- PRODUCT DIALOG -->
-  <dialog class="pd" id="pd" aria-labelledby="pdName">
+  <dialog class="pd" id="pd" data-lenis-prevent aria-labelledby="pdName">
     <button class="pd-x" id="pdX" type="button" data-ta="aria-label:close" aria-label="סגירה"><span aria-hidden="true">✕</span></button>
     <div class="pd-grid">
       <figure class="pd-media"><img id="pdImg" alt="" /></figure>
@@ -269,11 +269,13 @@
     </div>
   </dialog>
 
-  <script src="data.js?v=20261217"></script>
+  <script src="data.js?v=20261217b"></script>
   <script src="brands.js"></script>
   <script src="i18n.js"></script>
   <script src="maison.js?v=20261217"></script>
   <script src="sparkle.js"></script>
-  <script src="film.js?v=20261217" defer></script>
+  <script src="film.js?v=20261217b" defer></script>
+  <script src="lenis.min.js" defer></script>
+  <script src="smooth.js?v=20261217" defer></script>
 </body>
 </html>
