@@ -44,8 +44,8 @@
       a11yDoneH: "מה הונגש באתר",
       a11yDone: ["ניווט מלא במקלדת, עם סימון פוקוס ברור וקישור \"דלג לתוכן\".", "התאמה לקוראי מסך: כותרות מסודרות, תיאורי תמונות ותוויות לכל הכפתורים.", "ניגודיות צבעים לפי התקן, ותצוגה תקינה בהגדלה של עד 200%.", "כפתור אחד שעוצר את כל התנועה באתר: הסרטון, האנימציות וההודעות המתחלפות. האתר מכבד גם את הגדרת \"הפחתת תנועה\" של מכשירכם.", "האתר זמין בעברית, אנגלית, רוסית וערבית, לפי שפת הדפדפן או לפי בחירה.", "התאמה מלאה לנייד."],
       a11yLimitsH: "מגבלות ידועות", a11yLimits: "סרטון הרקע אינו כולל דיבור או מידע, ולכן אין לו כתוביות. תכשיטים חדשים שנוספים לקטלוג עשויים להופיע בעברית בלבד עד לתרגומם.",
-      a11yPlaceH: "נגישות הבוטיק", a11yPlace: "לפרטים על הגעה ונגישות בבוטיק ב{address}, התקשרו אלינו ונשמח לעזור.",
-      a11yContactH: "פנייה בנושא נגישות", a11yContactText: "נתקלתם בקושי? נשמח לעזור ולתקן. איש קשר לנגישות: {contact}, טלפון: {phone}. אנו משיבים לפניות בתוך 5 ימי עסקים.",
+      a11yPlaceH: "נגישות הבוטיק", a11yPlace: "לפרטים על הגעה ונגישות בבוטיק ב{address}, פנו אלינו ונשמח לעזור.",
+      a11yContactH: "פנייה בנושא נגישות", a11yContactText: "נתקלתם בקושי? נשמח לעזור ולתקן. איש קשר לנגישות: {contact}, טלפון: {phone}. אנו משיבים לפניות בתוך 5 ימי עסקים.", a11yContactNoPhone: "נתקלתם בקושי? נשמח לעזור ולתקן. איש קשר לנגישות: {contact}, בבוטיק או בפנייה דרך האתר. אנו משיבים לפניות בתוך 5 ימי עסקים.",
     },
     en: {
       skip: "Skip to content", menu: "Menu", modeBtn: "Light / dark mode", langLabel: "Language", signin: "Sign in", manage: "Manage", adminLogin: "Admin sign-in",
@@ -87,8 +87,8 @@
       a11yDoneH: "What we made accessible",
       a11yDone: ["Full keyboard navigation, with a clear focus indicator and a \"Skip to content\" link.", "Screen reader support: structured headings, image descriptions and labels on every button.", "Color contrast that meets the standard, and a layout that works at up to 200% zoom.", "One button that stops all motion on the site: the film, the animations and the rotating announcements. The site also respects your device's \"reduce motion\" setting.", "The site is available in Hebrew, English, Russian and Arabic, by browser language or by choice.", "Fully adapted to mobile devices."],
       a11yLimitsH: "Known limitations", a11yLimits: "The background film has no speech or information, so it has no captions. New pieces added to the catalog may appear in Hebrew only until they are translated.",
-      a11yPlaceH: "Boutique accessibility", a11yPlace: "For details on getting to and accessing our boutique at {address}, call us and we will be glad to help.",
-      a11yContactH: "Accessibility contact", a11yContactText: "Having difficulty? We will gladly help and fix it. Accessibility contact: {contact}, phone: {phone}. We reply within 5 business days.",
+      a11yPlaceH: "Boutique accessibility", a11yPlace: "For details on getting to and accessing our boutique in {address}, contact us and we will be glad to help.",
+      a11yContactH: "Accessibility contact", a11yContactText: "Having difficulty? We will gladly help and fix it. Accessibility contact: {contact}, phone: {phone}. We reply within 5 business days.", a11yContactNoPhone: "Having difficulty? We will gladly help and fix it. Accessibility contact: {contact}, at the boutique or through this website. We reply within 5 business days.",
     },
     ru: {
       skip: "Перейти к содержанию", menu: "Меню", modeBtn: "Светлая / тёмная тема", langLabel: "Язык", signin: "Вход", manage: "Управление", adminLogin: "Вход для администратора",
@@ -130,8 +130,8 @@
       a11yDoneH: "Что сделано",
       a11yDone: ["Полная навигация с клавиатуры, хорошо заметный фокус и ссылка «Перейти к содержанию».", "Поддержка экранных дикторов: структурированные заголовки, описания изображений и подписи у всех кнопок.", "Контрастность по стандарту, корректное отображение при увеличении до 200%.", "Одна кнопка останавливает всё движение на сайте: видео, анимацию и сменяющиеся объявления. Сайт учитывает настройку «уменьшить движение» вашего устройства.", "Сайт доступен на иврите, английском, русском и арабском — по языку браузера или по выбору.", "Полная адаптация для мобильных устройств."],
       a11yLimitsH: "Известные ограничения", a11yLimits: "Фоновое видео не содержит речи или информации, поэтому субтитров нет. Новые украшения в каталоге могут отображаться только на иврите до их перевода.",
-      a11yPlaceH: "Доступность бутика", a11yPlace: "Чтобы узнать, как добраться до бутика по адресу {address} и об условиях доступа, позвоните нам — мы с радостью поможем.",
-      a11yContactH: "Обращения по доступности", a11yContactText: "Столкнулись с трудностью? Мы поможем и исправим. Контакт по доступности: {contact}, телефон: {phone}. Отвечаем в течение 5 рабочих дней.",
+      a11yPlaceH: "Доступность бутика", a11yPlace: "Чтобы узнать, как добраться до бутика ({address}) и об условиях доступа, свяжитесь с нами — мы с радостью поможем.",
+      a11yContactH: "Обращения по доступности", a11yContactText: "Столкнулись с трудностью? Мы поможем и исправим. Контакт по доступности: {contact}, телефон: {phone}. Отвечаем в течение 5 рабочих дней.", a11yContactNoPhone: "Столкнулись с трудностью? Мы поможем и исправим. Контакт по доступности: {contact}, в бутике или через сайт. Отвечаем в течение 5 рабочих дней.",
     },
     ar: {
       skip: "انتقل إلى المحتوى", menu: "القائمة", modeBtn: "الوضع الفاتح / الداكن", langLabel: "اللغة", signin: "دخول", manage: "إدارة", adminLogin: "دخول المدير",
@@ -173,8 +173,8 @@
       a11yDoneH: "ما تمت إتاحته",
       a11yDone: ["تنقل كامل بلوحة المفاتيح، مع إبراز واضح للتركيز ورابط \"انتقل إلى المحتوى\".", "دعم قارئات الشاشة: عناوين منظمة، وصف للصور وتسميات لكل الأزرار.", "تباين ألوان وفق المعيار، وعرض سليم عند التكبير حتى 200%.", "زر واحد يوقف كل الحركة في الموقع: الفيديو والرسوم المتحركة والإعلانات المتغيرة. ويحترم الموقع إعداد \"تقليل الحركة\" في جهازكم.", "الموقع متوفر بالعبرية والإنجليزية والروسية والعربية، حسب لغة المتصفح أو حسب الاختيار.", "ملاءمة كاملة للهواتف المحمولة."],
       a11yLimitsH: "قيود معروفة", a11yLimits: "فيديو الخلفية لا يتضمن كلامًا أو معلومات، لذلك لا توجد له ترجمة نصية. قد تظهر القطع الجديدة في الكتالوج بالعبرية فقط إلى حين ترجمتها.",
-      a11yPlaceH: "إتاحة البوتيك", a11yPlace: "لمعرفة تفاصيل الوصول إلى البوتيك في {address} وإمكانية الدخول، اتصلوا بنا ويسعدنا المساعدة.",
-      a11yContactH: "التواصل بشأن الإتاحة", a11yContactText: "واجهتم صعوبة؟ يسعدنا المساعدة والتصحيح. المسؤول عن الإتاحة: {contact}، هاتف: {phone}. نرد على الطلبات خلال 5 أيام عمل.",
+      a11yPlaceH: "إتاحة البوتيك", a11yPlace: "لمعرفة تفاصيل الوصول إلى البوتيك في {address} وإمكانية الدخول، تواصلوا معنا ويسعدنا المساعدة.",
+      a11yContactH: "التواصل بشأن الإتاحة", a11yContactText: "واجهتم صعوبة؟ يسعدنا المساعدة والتصحيح. المسؤول عن الإتاحة: {contact}، هاتف: {phone}. نرد على الطلبات خلال 5 أيام عمل.", a11yContactNoPhone: "واجهتم صعوبة؟ يسعدنا المساعدة والتصحيح. المسؤول عن الإتاحة: {contact}، في البوتيك أو عبر الموقع. نرد على الطلبات خلال 5 أيام عمل.",
     },
   };
 

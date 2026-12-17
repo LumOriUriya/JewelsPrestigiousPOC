@@ -12,7 +12,7 @@
   var tr = function (o) { if (!o) return ""; if (typeof o === "string") return o; return o[H.lang] || o.he || o.en || ""; };
   var pad2 = function (i) { return String(i).padStart(2, "0"); };
   var pad3 = function (i) { return String(i).padStart(3, "0"); };
-  var XF = 0.22, BG = "#E9E0D2";
+  var XF0 = 0.22, BG = "#E9E0D2";
 
   function Film(sec) {
     var id = sec.getAttribute("data-film"), F = FILMS[id], N = F.clips, NF = F.frames, D = (NF - 1) / F.fps;
@@ -22,7 +22,7 @@
     var pS = -1, scrolled = false, t0 = performance.now(), chEls = [], dots = [], visible = false;
     var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); } };
 
-    function pickSet() { return innerWidth / innerHeight < 0.62 ? "m" : "d"; }
+    function pickSet() { return innerWidth / innerHeight < 0.85 ? "m" : "d"; } // same breakpoint as maison.css (max-aspect-ratio: 85/100): tablets in portrait get the stacked phone layout
     function src(k, i) { return ROOT + "film/" + id + "/" + set + "/" + (k + 1) + "_" + pad3(i + 1) + ".webp"; }
     function load() {
       var s = pickSet();
@@ -134,7 +134,8 @@
       visible = !(r.bottom < -50 || r.top > innerHeight + 50);
       // the site header turns light while it sits over the ivory film, and dark again after it
       var hdr = $(".hdr"), dr = $("#drawer");
-      if (hdr) hdr.classList.toggle("on-ivory", r.top <= hdrH * 0.5 && r.bottom > hdrH && !(dr && dr.classList.contains("open")));
+      var hh = hdr ? hdr.offsetHeight : hdrH; // live height: the utility row collapses once the header turns solid
+      if (hdr) hdr.classList.toggle("on-ivory", r.top <= hh + 1 && r.bottom > hh && !(dr && dr.classList.contains("open")));
       if (!visible) return false;
       var p = progress();
       if (pS < 0) pS = p;
@@ -142,6 +143,8 @@
       if (Math.abs(p - pS) < 0.0002) pS = p;
       if (pS > 0.002) scrolled = true;
       var pos = pS * N, k = Math.min(N - 1, Math.floor(pos)), local = pos - k;
+      // cross-fade length per transition; F.xfFrames shortens one (e.g. ch4 -> ch5, two rings in different places would ghost)
+      var XF = F.xfFrames && F.xfFrames[k] ? Math.min(XF0, F.xfFrames[k] / NF) : XF0;
       cx.setTransform(DPR, 0, 0, DPR, 0, 0);
       cx.fillStyle = BG; cx.fillRect(0, 0, W, Hh);
       var play = clamp(local / (1 - XF * 0.5), 0, 1), tk = play * D, idle = false;

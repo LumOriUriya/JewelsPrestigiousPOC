@@ -8,7 +8,7 @@ window.BRANDS = {
     bucket: "smadar",          // storage bucket for product photos and the logo
     langs: ["he", "en", "ru", "ar"],
     logo: { img: "", text: "MAISON" }, // admin upload wins; text is used only when there is no image
-    phone: "03-000-0000",
+    phone: "",                 // empty = every phone button, link and number is hidden; the admin panel sets the real one
     whatsapp: "",              // international format, e.g. 972501234567; empty = phone call
     mapsQuery: "תל אביב",
     rating: null,
@@ -34,30 +34,30 @@ window.BRANDS = {
     // brand wording per language; anything here overrides the generic strings in i18n.js
     text: {
       he: {
-        name: "בית תכשיטים", short: "בית תכשיטים", address: "רחוב הדוגמה 1, תל אביב", street: "רחוב הדוגמה 1", city: "תל אביב",
-        heroTitle: "הניצוץ שנשאר איתך", heroSub: "קולקציית החורף · <b>בבוטיק ברחוב הדוגמה 1, תל אביב</b>",
-        boutiqueTitle: "הבוטיק בתל אביב", availVal: "בבוטיק, רחוב הדוגמה 1",
+        name: "בית תכשיטים", short: "בית תכשיטים", address: "תל אביב", street: "", city: "תל אביב",
+        heroTitle: "הניצוץ שנשאר איתך", heroSub: "קולקציית החורף · <b>בבוטיק בתל אביב</b>",
+        boutiqueTitle: "הבוטיק בתל אביב", availVal: "בבוטיק בתל אביב",
         giftsAlt: "שרשראות זהב קלועות על מעמד תצוגה כהה", bespokeAlt: "טבעת יהלומים בעבודת יד", boutiqueAlt: "תצוגת תכשיטים בבוטיק",
         a11yContact: "צוות הבוטיק",
       },
       en: {
-        name: "Maison Jewelry", short: "Maison", address: "1 Example St., Tel Aviv", street: "1 Example St.", city: "Tel Aviv",
-        heroTitle: "The sparkle that stays with you", heroSub: "The Winter Collection · <b>At our boutique, 1 Example St., Tel Aviv</b>",
-        boutiqueTitle: "The Tel Aviv Boutique", availVal: "At the boutique, 1 Example St.",
+        name: "Maison Jewelry", short: "Maison", address: "Tel Aviv", street: "", city: "Tel Aviv",
+        heroTitle: "The sparkle that stays with you", heroSub: "The Winter Collection · <b>At our Tel Aviv boutique</b>",
+        boutiqueTitle: "The Tel Aviv Boutique", availVal: "At the Tel Aviv boutique",
         giftsAlt: "Braided gold chains on a dark display stand", bespokeAlt: "Handmade diamond ring", boutiqueAlt: "Jewelry display at the boutique",
         a11yContact: "The boutique team",
       },
       ru: {
-        name: "Maison Jewelry", short: "Maison", address: "ул. Примерная 1, Тель-Авив", street: "ул. Примерная 1", city: "Тель-Авив",
-        heroTitle: "Сияние, которое остаётся с вами", heroSub: "Зимняя коллекция · <b>В бутике на ул. Примерная 1, Тель-Авив</b>",
-        boutiqueTitle: "Бутик в Тель-Авиве", availVal: "В бутике, ул. Примерная 1",
+        name: "Maison Jewelry", short: "Maison", address: "Тель-Авив", street: "", city: "Тель-Авив",
+        heroTitle: "Сияние, которое остаётся с вами", heroSub: "Зимняя коллекция · <b>В нашем бутике в Тель-Авиве</b>",
+        boutiqueTitle: "Бутик в Тель-Авиве", availVal: "В бутике в Тель-Авиве",
         giftsAlt: "Плетёные золотые цепи на тёмной подставке", bespokeAlt: "Кольцо с бриллиантами ручной работы", boutiqueAlt: "Витрина украшений в бутике",
         a11yContact: "Команда бутика",
       },
       ar: {
-        name: "دار المجوهرات", short: "دار المجوهرات", address: "شارع المثال 1، تل أبيب", street: "شارع المثال 1", city: "تل أبيب",
-        heroTitle: "البريق الذي يبقى معك", heroSub: "مجموعة الشتاء · <b>في البوتيك، شارع المثال 1، تل أبيب</b>",
-        boutiqueTitle: "البوتيك في تل أبيب", availVal: "في البوتيك، شارع المثال 1",
+        name: "دار المجوهرات", short: "دار المجوهرات", address: "تل أبيب", street: "", city: "تل أبيب",
+        heroTitle: "البريق الذي يبقى معك", heroSub: "مجموعة الشتاء · <b>في البوتيك في تل أبيب</b>",
+        boutiqueTitle: "البوتيك في تل أبيب", availVal: "في البوتيك في تل أبيب",
         giftsAlt: "سلاسل ذهبية مجدولة على حامل عرض داكن", bespokeAlt: "خاتم ألماس مصنوع يدويًا", boutiqueAlt: "عرض المجوهرات في البوتيك",
         a11yContact: "فريق البوتيك",
       },
@@ -65,6 +65,9 @@ window.BRANDS = {
     products: window.PRODUCT_TR,
   },
 };
+// Placeholder contact data never shows: a phone like 03-000-0000 or a "1 Example St." address counts as empty.
+window.isPlaceholder = (v) => !String(v || "").trim() || /000-?0000|הדוגמה|example|примерн|المثال/i.test(String(v));
+window.realPhone = (p) => (window.isPlaceholder(p) || String(p).replace(/\D/g, "").length < 7 ? "" : String(p).trim());
 (function () {
   const ids = Object.keys(window.BRANDS), q = new URLSearchParams(location.search).get("shop");
   window.BRAND = window.BRANDS[ids.includes(q) ? q : ids[0]];

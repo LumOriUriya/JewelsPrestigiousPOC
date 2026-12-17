@@ -59,7 +59,7 @@ window.PRODUCT_TR = {
 // Scroll film (film.js): five short photographic clips of a ring being made, on warm ivory (used with permission, see CREDITS.md).
 // Frames at 24 fps: film/ring/d/<clip>_<nnn>.webp (1600x900) and film/ring/m/<clip>_<nnn>.webp (720x900 phone crop).
 window.FILMS = {
-  ring: { clips: 5, frames: 121, fps: 24, fx: [0.62, 0.62, 0.6, 0.62, 0.62],
+  ring: { clips: 5, frames: 121, fps: 24, fx: [0.62, 0.62, 0.6, 0.62, 0.62], xfFrames: { 3: 6 }, // ch4 -> ch5: a 6-frame cut, no double exposure
     title: { he: "ככה נולדת טבעת", en: "How a ring is born", ru: "Как рождается кольцо", ar: "هكذا يُولد الخاتم" },
     hint: { he: "גללו", en: "Scroll", ru: "Листайте", ar: "مرّروا" },
     chapters: [
