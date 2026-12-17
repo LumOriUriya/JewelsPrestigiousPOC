@@ -1,0 +1,124 @@
+/* Lumou: the "molten gold" lookbook, over css/base.css + css/shop.css (Codrops Gooey Sticky Menu, MIT) */
+
+:root {
+  --color-bg-top: #f6f1e7;
+  --color-bg: #e9dcc2;
+  --color-text: #1c1710;
+  --color-muted: #4a3f2c;
+  --color-title: #2a1f0c;
+  --color-link: #1c1710;
+  --color-link-hover: #000;
+  --color-rule: rgb(120 96 50 / 40%);
+  --font-text: 'Heebo', system-ui, sans-serif;
+  --font-frame: 'Heebo', system-ui, sans-serif;
+  --font-title: 'Cormorant Garamond', 'Heebo', Georgia, serif;
+}
+
+[data-mode='dark'] {
+  --color-bg-top: #17130c;
+  --color-bg: #0d0b08;
+  --color-text: #efe6d4;
+  --color-muted: #bfb39b;
+  --color-title: #f1d9a0;
+  --color-link: #efe6d4;
+  --color-link-hover: #fff;
+  --color-rule: rgb(233 201 135 / 30%);
+}
+
+[data-material='gold'] {
+  --color-menu: #c9962f;
+  --color-menu-link: #2a1c05;
+  --color-menu-link-hover: #000;
+}
+[data-mode='dark'] [data-material='gold'],
+[data-mode='dark'][data-material='gold'] {
+  --color-menu-link: #fff5dc;
+  --color-menu-link-hover: #fff;
+}
+
+.chapter__title,
+.chapter__title--plain,
+.hero__name,
+.end__name {
+  font-family: var(--font-title);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.chapter__title--plain {
+  margin: 0;
+  color: var(--color-title);
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 1;
+}
+.hero__name { color: #fff; }
+
+/* the site's own bar: back to the boutique, language, light/dark; above the canvas and the page */
+.gbar {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-15);
+  padding: var(--s-15) var(--s-30);
+  color: #fff;
+  font: 600 .85rem/1 var(--font-text);
+  pointer-events: none;
+}
+.gbar > * { pointer-events: auto; }
+.gbar a, .gbar button, .gbar select {
+  color: inherit;
+  font: inherit;
+  background: rgb(0 0 0 / 28%);
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-height: 40px;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.gbar select option { color: #000; }
+.gbar .tools { display: flex; gap: 8px; }
+.gbar .brand { font: 500 1.1rem/1 var(--font-title); letter-spacing: .3em; background: none; border: 0; }
+body:not(.is-over-hero) .gbar { color: var(--color-text); }
+body:not(.is-over-hero) .gbar a, body:not(.is-over-hero) .gbar button, body:not(.is-over-hero) .gbar select {
+  background: color-mix(in srgb, var(--color-bg-top) 70%, transparent);
+  border-color: var(--color-rule);
+}
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.menu__link:focus-visible { outline-color: var(--color-menu-link-hover); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip {
+  position: fixed; z-index: 40; top: -60px; inset-inline-start: 12px;
+  padding: 10px 16px; background: #000; color: #fff; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* RTL: text follows the language, the looks keep the layout the liquid was tuned for */
+[dir='rtl'] .looks { direction: ltr; }
+[dir='rtl'] .look__caption, [dir='rtl'] .jar__info { direction: rtl; }
+
+.end__credit { font-size: .8rem; color: var(--color-muted); }
+.end__credit a { color: inherit; }
+
+/* the hero's ground is dark, like its photograph (white type over it; also what checkers measure) */
+.hero { background-color: #1d140b; }
+.hero .buy { background: #fff; color: #1c1710; }
+.hero .buy:hover { background: #f1d9a0; color: #000; }
+/* over the hero the liquid sits on a dark photograph: light labels */
+body.is-over-hero .menu { --color-menu-link: #fff5dc; --color-menu-link-hover: #fff; }
+
+@media (max-width: 700px) {
+  .gbar { padding: 12px 14px; }
+  .gbar .tools a { display: none; } /* the brand already links home */
+  .gbar a, .gbar button, .gbar select { padding: 8px 12px; font-size: .78rem; }
+  .gbar .brand { font-size: .95rem; letter-spacing: .22em; padding-inline: 0; }
+}
+
+/* thumb-sized hit areas on the menu's labels, without moving them (the menu is 60px tall) */
+.menu__link { padding: 15px 8px; margin: -15px -8px; border-radius: 999px; }
