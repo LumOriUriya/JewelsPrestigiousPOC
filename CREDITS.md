@@ -23,4 +23,4 @@ Each image below was cropped and resized for the site; changes are listed per im
 
 ## Scroll film
 
-`film/ring/*`: rendered by Lumou in three.js. No third-party imagery.
+`film/ring/*` (the atelier film, five clips: stone, melt, cast, quench, set): made by a friend of Lumou for this demo and **used with permission**. Cut into 12 fps webp frames (1600x900, plus a 720x900 phone crop). The clips' original text and brand are not used; the stage lines are Lumou's own.

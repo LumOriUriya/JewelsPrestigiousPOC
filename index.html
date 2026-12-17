@@ -23,7 +23,7 @@
     })();
   </script>
   <link href="fonts/index.css" rel="stylesheet" />
-  <link rel="stylesheet" href="maison.css" />
+  <link rel="stylesheet" href="maison.css?v=20261217" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
@@ -118,23 +118,17 @@
       </div>
     </section>
 
-    <!-- THE ATELIER: scroll film of a ring being born (film.js, frames in film/ring) -->
-    <section class="film" id="atelier" aria-labelledby="filmTitle" hidden style="display:none">
+    <!-- THE ATELIER: five photographic clips of a ring being made, scrubbed by the scroll (film.js, frames in film/ring) -->
+    <section class="film" id="atelier" data-film="ring" aria-labelledby="filmTitle">
       <div class="film-stage">
         <canvas class="film-cv" aria-hidden="true"></canvas>
-        <div class="film-scrim" aria-hidden="true"></div>
-        <div class="film-intro">
-          <p class="kicker"></p>
-          <h2 id="filmTitle"></h2>
-          <p class="lead"></p>
-          <p class="cue" aria-hidden="true"><span></span><i></i></p>
-        </div>
-        <div class="film-panel" aria-hidden="true"><p class="fp-line"></p></div>
-        <ol class="film-steps"></ol>
-        <div class="film-cta"><a class="btn btn-light"><span class="fc-t"></span></a></div>
+        <div class="film-veil" aria-hidden="true"></div>
+        <div class="film-chs" aria-hidden="true"></div>
+        <ol class="film-dots"></ol>
+        <p class="film-hint" aria-hidden="true"></p>
         <p class="film-load" aria-hidden="true"><i></i></p>
       </div>
-      <div class="film-flat"><ol></ol></div>
+      <div class="film-flat"><h2 id="filmTitle"></h2><ol></ol></div>
     </section>
 
     <!-- SHOP BY CATEGORY -->
@@ -275,11 +269,11 @@
     </div>
   </dialog>
 
-  <script src="data.js"></script>
+  <script src="data.js?v=20261217"></script>
   <script src="brands.js"></script>
   <script src="i18n.js"></script>
   <script src="maison.js"></script>
   <script src="sparkle.js"></script>
-  <script src="film.js" defer></script>
+  <script src="film.js?v=20261217" defer></script>
 </body>
 </html>

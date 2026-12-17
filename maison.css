@@ -333,61 +333,55 @@ html[lang="ru"] .hero h1, html[lang="en"] .hero h1 { font-weight: 700; }
 
 [hidden] { display: none !important; }
 
-/* ===== scroll film (film.js): the 3D ring, scrubbed by the scroll; stage list beside it ===== */
-.film { --hdr: 112px; position: relative; height: 820vh; background: #070605; color: #fff; }
-.film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #070605; }
+/* ===== the atelier film (film.js): five photographic clips on warm ivory, scrubbed by the scroll =====
+   Big serif title + italic line + "01 / 05" per stage, a stage index on the edge, each stage cross-fades into the next. */
+.film { --fbg: #E9E0D2; --fink: #2B241C; --fsoft: #51473B; --fgold: #7A5B24; --u: 1px;
+  position: relative; height: calc(100vh + 575vh); background: var(--fbg); color: var(--fink); }
+.film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--fbg); }
 .film-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.film-scrim { position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(var(--side-dir, 90deg), rgba(4,3,2,.55) 0, rgba(4,3,2,.18) 38%, transparent 58%), radial-gradient(ellipse 125% 95% at 50% 45%, transparent 62%, rgba(4,3,2,.4) 100%), linear-gradient(180deg, rgba(4,3,2,.35) 0, transparent 22%, transparent 58%, rgba(4,3,2,.78) 100%); }
-html[dir="rtl"] .film-scrim { --side-dir: 270deg; }
-.film-intro { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--hdr) 20px 60px; background: radial-gradient(ellipse at center, rgba(4,3,2,.5), rgba(4,3,2,.15) 75%); will-change: opacity, transform; }
-.film-intro .kicker { margin: 0 0 14px; color: var(--gold); letter-spacing: .32em; font: 500 .72rem/1 var(--wide); text-transform: uppercase; }
-.film-intro h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -.01em; margin: 0 0 14px; }
-.film-intro .lead { font-size: clamp(15px, 1.3vw, 18px); font-weight: 300; max-width: 30em; margin: 0; color: rgba(255,255,255,.88); }
-.film-intro .cue { margin: 46px 0 0; display: flex; flex-direction: column; align-items: center; gap: 12px; color: rgba(255,255,255,.85); font-size: .8rem; letter-spacing: .2em; }
-.film-intro .cue i { display: block; width: 1px; height: 54px; background: linear-gradient(#fff, transparent); }
-.film-panel { position: absolute; z-index: 3; inset-inline-start: var(--pad); bottom: clamp(40px, 9vh, 90px); max-width: 440px; opacity: 0; will-change: opacity, transform; text-shadow: 0 1px 18px rgba(0,0,0,.45); }
-.fp-line { margin: 0; font-size: clamp(15px, 1.15vw, 17px); font-weight: 300; line-height: 1.7; color: rgba(255,255,255,.9); max-width: 34em; }
-.film-steps { position: absolute; z-index: 5; inset-inline-start: var(--pad); top: 46%; transform: translateY(-50%); width: min(470px, 42vw); list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.film-steps button { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 44px; padding: 6px 0; background: none; color: #fff; border: 0; font-family: var(--serif); font-size: clamp(22px, 2.3vw, 36px); font-weight: 400; line-height: 1.15; text-align: start; cursor: pointer; opacity: .42; transition: opacity .45s, transform .45s; text-shadow: 0 1px 18px rgba(0,0,0,.5); }
-.film-steps button:hover { opacity: .75; }
-.film-steps button[aria-current] { opacity: 1; }
-.film-steps em { font-style: normal; color: var(--accent, var(--gold)); }
-.st-bar { display: block; width: 100%; height: 1px; background: rgba(255,255,255,.22); overflow: hidden; visibility: hidden; }
-.film-steps button[aria-current] .st-bar { visibility: visible; }
-.st-bar i { display: block; height: 100%; background: var(--accent, #fff); transform: scaleX(0); transform-origin: left; }
-html[dir="rtl"] .st-bar i { transform-origin: right; }
-.film-stage :focus-visible { outline: 2px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 6px rgba(0,0,0,.6); }
-.film-cta { position: absolute; z-index: 6; inset-inline-end: var(--pad); bottom: clamp(104px, 15.5vh, 156px); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .6s, transform .6s; }
-.film-cta.on, .film-cta:focus-within { opacity: 1; pointer-events: auto; transform: none; }
-.btn-light { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.75); padding: 0 28px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.btn-light:hover { background: #fff; color: #000; opacity: 1; }
-.film-load { position: absolute; z-index: 6; left: 0; right: 0; top: 0; height: 2px; margin: 0; transition: opacity .6s; }
-.film-load i { display: block; height: 100%; background: rgba(233,201,135,.8); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.film-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(233,224,210,.6) 0%, rgba(233,224,210,.28) 30%, rgba(233,224,210,0) 48%); }
+html[dir="rtl"] .film-veil { background: linear-gradient(270deg, rgba(233,224,210,.6) 0%, rgba(233,224,210,.28) 30%, rgba(233,224,210,0) 48%); }
+.film-chs { position: absolute; inset: 0; pointer-events: none; }
+.fch { position: absolute; inset-inline-start: max(var(--pad), calc(50% - 640 * var(--u))); top: 50%; width: calc(540 * var(--u)); max-width: 44vw; transform: translateY(-50%); opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.fch-no { margin: 0; font: 500 calc(13 * var(--u))/1 var(--wide); letter-spacing: .3em; color: var(--fgold); direction: ltr; unicode-bidi: isolate; text-align: start; }
+html[dir="rtl"] .fch-no { text-align: right; }
+.fch-h { margin: calc(18 * var(--u)) 0 0; font-family: var(--display); font-weight: 500; font-size: calc(84 * var(--u)); line-height: .98; letter-spacing: -.01em; text-transform: uppercase; color: var(--fink); }
+html[lang="he"] .fch-h, html[lang="ar"] .fch-h { font-size: calc(72 * var(--u)); line-height: 1.08; letter-spacing: 0; }
+.fch-p { margin: calc(24 * var(--u)) 0 0; font-family: var(--display); font-style: italic; font-size: calc(23 * var(--u)); line-height: 1.42; color: var(--fsoft); max-width: calc(390 * var(--u)); }
+html[lang="he"] .fch-p, html[lang="ar"] .fch-p { font-style: normal; font-size: calc(20 * var(--u)); }
+.film-dots { position: absolute; z-index: 3; inset-inline-end: calc(28 * var(--u)); top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 6px 2px; display: flex; flex-direction: column; gap: 2px; background: rgba(233,224,210,.86); border-radius: 26px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.film-dots button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 40px; padding: 0 6px; background: none; border: 0; color: var(--fsoft); font: 500 calc(11 * var(--u))/1 var(--wide); letter-spacing: .2em; cursor: pointer; direction: ltr; transition: color .4s; }
+.film-dots button::after { content: ""; width: 0; height: 1px; background: currentColor; transition: width .4s; }
+.film-dots button[aria-current] { color: var(--fgold); }
+.film-dots button[aria-current]::after { width: 14px; }
+.film-dots button:focus-visible, .film-stage :focus-visible { outline: 2px solid var(--fink); outline-offset: 2px; }
+.film-hint { position: absolute; left: 50%; bottom: calc(26 * var(--u)); transform: translateX(-50%); margin: 0; font: 500 11px/1 var(--wide); letter-spacing: .3em; text-transform: uppercase; color: var(--fsoft); transition: opacity .5s; }
+.film-load { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: 2px; margin: 0; transition: opacity .6s; }
+.film-load i { display: block; height: 100%; background: var(--fgold); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
 .film.ready .film-load { opacity: 0; }
 .film-flat { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 760px), (max-aspect-ratio: 9/10) {
-  .film-panel { left: 22px; right: 22px; bottom: 20px; max-width: none; }
-  .fp-line { font-size: 14px; line-height: 1.55; }
-  .film-steps { left: 22px; right: 22px; top: auto; bottom: 96px; transform: none; width: auto; gap: 0; }
-  .film-steps button { font-size: 21px; min-height: 40px; padding: 3px 0; gap: 4px; }
-  .film-cta { left: 0; right: 0; bottom: auto; top: calc(var(--hdr) + 24px); text-align: center; transform: none; }
+/* phones and portrait tablets: the clip sits on top, the words below it */
+@media (max-aspect-ratio: 62/100) {
+  .film-veil { display: none; }
+  .fch { inset-inline: 22px; width: auto; max-width: none; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); transform: none; }
+  .fch-h { font-size: clamp(36px, 10.4vw, 58px); }
+  html[lang="he"] .fch-h, html[lang="ar"] .fch-h { font-size: clamp(34px, 9.6vw, 52px); }
+  html[lang="ru"] .fch-h { font-size: clamp(30px, 8.6vw, 50px); }
+  .fch-no { font-size: 11px; }
+  .fch-p, html[lang="he"] .fch-p, html[lang="ar"] .fch-p { font-size: 17px; margin-top: 14px; }
+  .film-dots, html[dir="rtl"] .film-dots { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; left: auto; right: 10px; flex-direction: row; }
+  .film-dots button { font-size: 10px; min-width: 44px; min-height: 44px; }
+  .film-hint { display: none; }
 }
-/* motion off: the film becomes a list of stages with a still each */
-html[data-motion="off"] .film { height: auto; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; }
-html[data-motion="off"] .film-stage { position: relative; height: auto; background: none; display: contents; }
-html[data-motion="off"] .film-cv, html[data-motion="off"] .film-scrim, html[data-motion="off"] .film-panel, html[data-motion="off"] .film-steps, html[data-motion="off"] .film-load, html[data-motion="off"] .film-intro .cue { display: none; }
-html[data-motion="off"] .film-intro { position: relative; min-height: 70vh; opacity: 1 !important; transform: none !important; pointer-events: auto !important; background-color: #070605; background-size: cover; background-position: center; color: #fff; order: 0; }
-html[data-motion="off"] .film-intro::before { content: ""; position: absolute; inset: 0; background: rgba(4,3,2,.55); }
-html[data-motion="off"] .film-intro > * { position: relative; }
-html[data-motion="off"] .film-cta { position: static; opacity: 1; pointer-events: auto; text-align: center; padding: 0 20px 70px; order: 2; transform: none; }
-html[data-motion="off"] .film-cta .btn-light { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
-html[data-motion="off"] .film-flat { position: static !important; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; order: 1; padding: 70px var(--pad) 36px; }
-.film-flat h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3vw, 42px); text-align: center; margin: 0; }
-.film-flat ol { list-style: none; margin: 30px auto 0; padding: 0; max-width: 1200px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px; }
-.film-flat img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; background: var(--tile); }
-.film-flat h3 { font-size: 19px; margin: 12px 0 4px; }
-.film-flat p { margin: 0; color: var(--muted); font-size: 15px; }
+/* motion off (or reduced motion): five stills with their words */
+html[data-motion="off"] .film { height: auto; }
+html[data-motion="off"] .film-stage { display: none; }
+html[data-motion="off"] .film-flat { position: static !important; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: clamp(56px, 8vw, 96px) var(--pad); }
+.film-flat h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.4vw, 48px); text-align: center; margin: 0; color: var(--fink); }
+.film-flat ol { list-style: none; margin: 34px auto 0; padding: 0; max-width: 1240px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 26px; }
+.film-flat img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; display: block; background: #ddd3c4; }
+.film-flat h3 { font-family: var(--display); font-weight: 500; font-size: 22px; margin: 14px 0 4px; color: var(--fink); text-transform: uppercase; }
+.film-flat p { margin: 0; color: var(--fsoft); font-size: 15px; line-height: 1.5; }
 
 /* ===== Noir maison art direction (benchmark, Dec 2026): one dark world from hero to footer =====
    Dark is the default; the light toggle still gives warm ivory. Display type is a serif, like the maisons. */
@@ -429,18 +423,3 @@ h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: 0; }
 /* product cards sit on the same black as the photos */
 .card-media { background: #000; }
 
-/* film on phones: stage title on top (one at a time, numbered), caption at the bottom clear of the call button */
-.film-steps { counter-reset: st; }
-.film-steps li { counter-increment: st; }
-@media (max-width: 760px), (max-aspect-ratio: 9/10) {
-  .film-scrim { background: linear-gradient(180deg, rgba(4,3,2,.82) 0, rgba(4,3,2,.35) 24%, transparent 40%, transparent 58%, rgba(4,3,2,.55) 74%, rgba(4,3,2,.92) 100%); }
-  .film-steps { top: calc(env(safe-area-inset-top, 0px) + 78px); bottom: auto; left: 22px; right: 22px; }
-  /* only the current stage shows; the others stay in the flow (so the counter keeps counting) but take no room */
-  .film-steps li:not(:has(button[aria-current])) { visibility: hidden; height: 0; overflow: hidden; }
-  .film-steps button { font-size: clamp(30px, 8.6vw, 40px); line-height: 1.05; gap: 10px; padding: 0; opacity: 1; }
-  .film-steps button::before { content: counter(st, decimal-leading-zero) " / 05"; font: 500 11px/1 var(--wide); letter-spacing: .3em; color: var(--accent, var(--gold)); direction: ltr; unicode-bidi: isolate; }
-  .st-bar { width: 56px; }
-  .film-panel { left: 22px; right: 22px; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); }
-  .fp-line { font-size: 15px; line-height: 1.55; margin: 0; }
-  .film-cta { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 176px); }
-}
