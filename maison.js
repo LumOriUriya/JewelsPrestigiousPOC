@@ -17,7 +17,8 @@
     if (s.whatsapp !== undefined && s.whatsapp !== null) B.whatsapp = String(s.whatsapp).replace(/\D/g, "");
     for (const [lg, o] of Object.entries(s.text || {})) {
       B.text[lg] = B.text[lg] || {};
-      for (const [k, v] of Object.entries(o || {})) if (v) B.text[lg][k] = v;
+      // placeholder addresses ("1 Example St.") from old settings never override the clean defaults
+      for (const [k, v] of Object.entries(o || {})) if (v && !(/^(address|street|availVal|heroSub)$/.test(k) && window.isPlaceholder(v))) B.text[lg][k] = v;
     }
   }
   try { mergeSettings(JSON.parse(localStorage.getItem(`brand:${B.id}`) || "null")); } catch (e) {}
@@ -29,10 +30,13 @@
   // ---------- contact ----------
   const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
   const PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
-  const telHref = () => "tel:" + B.phone.replace(/\D/g, "");
+  // no WhatsApp and no real phone (empty or a placeholder like 03-000-0000): every phone button, link and number is hidden
+  const phone = () => window.realPhone(B.phone);
+  const telHref = () => "tel:" + phone().replace(/\D/g, "");
   const contact = (text) => B.whatsapp
     ? { href: `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}`, label: t("ctaWa"), icon: WA, wa: true }
-    : { href: telHref(), label: t("ctaCall"), icon: PHONE, wa: false };
+    : phone() ? { href: telHref(), label: t("ctaCall"), icon: PHONE, wa: false }
+    : { href: "#boutique", label: t("toBook"), icon: "", wa: false, none: true };
   const NEWTAB = () => `<span class="sr-only"> ${esc(t("newTab"))}</span>`;
   function setLink(el, c, html) {
     el.href = c.href; el.innerHTML = html + (c.wa ? NEWTAB() : "");
@@ -52,16 +56,20 @@
     $("hours").tBodies[0].innerHTML = B.hours.map(([d, h]) => `<tr><th scope="row">${esc(t(d))}</th><td dir="ltr">${esc(h || t("closed"))}</td></tr>`).join("");
     $("hours").hidden = !B.hours.length;
     $("ftrHours").textContent = B.hours.slice(0, 2).map(([d, h]) => `${t(d)} ${h}`).join(" · ");
-    $("ftrPhone").textContent = B.phone; $("ftrPhone").href = telHref(); $("ftrPhone").dir = "ltr";
+    $("ftrPhone").textContent = phone(); $("ftrPhone").href = telHref(); $("ftrPhone").dir = "ltr"; $("ftrPhone").hidden = !phone();
+    // no street on record: the boutique kicker keeps only "appointments recommended"
+    if (window.isPlaceholder(t("street"))) document.querySelectorAll('[data-th="boutiqueKicker"]').forEach((k) => (k.innerHTML = k.innerHTML.replace(/^[\s·]+/, "")));
     const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(B.mapsQuery);
     $("navLink").href = maps;
     $("rating").innerHTML = B.rating ? `<b>${B.rating.value.toFixed(1)}</b><span class="st" aria-hidden="true">★★★★★</span><a href="${maps}" target="_blank" rel="noopener">${esc(B.rating.count ? t("reviewsN", { n: B.rating.count }) : t("reviews"))}${NEWTAB()}</a>` : "";
     const general = contact(t("waGeneral"));
     setLink($("callLink"), general, esc(B.whatsapp ? t("bookWa") : t("bookCall")));
+    $("callLink").hidden = !!general.none; // inside the boutique section itself: nothing to call, the map link stays
     setLink($("bespokeCta"), contact(t("waBespoke")), esc(t("bespokeCta")));
     setLink($("fab"), general, general.icon);
+    $("fab").hidden = !!general.none;
     setLink($("utilCall"), general, $("utilCall").querySelector("svg").outerHTML + `<span>${esc(t("contactUs"))}</span>`);
-    setLink($("ftrCta"), general, esc(B.whatsapp ? t("ftrWa") : t("ftrCall")));
+    setLink($("ftrCta"), general, esc(B.whatsapp ? t("ftrWa") : general.none ? t("toBook") : t("ftrCall")));
     $("fab").classList.toggle("wa", general.wa);
     // internal pages keep the chosen shop
     document.querySelectorAll('a[href^="accessibility.html"]').forEach((a) => (a.href = "accessibility.html?shop=" + encodeURIComponent(B.id)));
@@ -233,6 +241,7 @@
       .filter(Boolean).map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("");
     const ct = contact(t("waProduct", { p: p.name, price: ils(p.price) }));
     setLink($("pdCta"), ct, ct.icon + esc(ct.label));
+    $("pdCta").onclick = ct.none ? () => pd.close() : null; // no phone: the CTA closes the dialog and goes to the boutique
     pd.showModal();
   }
   const byId = (id) => products.find((x) => String(x.id) === String(id));
@@ -278,7 +287,8 @@
     const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     size(); addEventListener("resize", size);
 
-    const N = innerWidth < 700 ? 55 : 110, dust = [], bursts = [];
+    // 60% fewer glints than before (was 55/110): the stone is the light source
+    const N = innerWidth < 700 ? 22 : 44, dust = [], bursts = [];
     const rnd = (a, b) => a + Math.random() * (b - a);
     for (let i = 0; i < N; i++) dust.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(.5, 2), vy: rnd(.12, .45), ph: rnd(0, 6.28), sp: rnd(.004, .012), ox: 0, oy: 0, hot: 0 });
 

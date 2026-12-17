@@ -371,7 +371,7 @@ html[lang="he"] .fch-p, html[lang="ar"] .fch-p { font-style: normal; font-size: 
 .hdr.on-ivory :focus-visible { outline-color: #2B241C; box-shadow: 0 0 0 2px #E9E0D2; }
 .film-flat { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* phones and portrait tablets: the clip sits on top, the words below it */
-@media (max-aspect-ratio: 62/100) {
+@media (max-aspect-ratio: 85/100) { /* phones and portrait tablets (768x1024): stacked layout; film.js pickSet() uses the same 0.85 */
   .film-veil { display: none; }
   .fch { inset-inline: 22px; width: auto; max-width: none; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); transform: none; }
   .fch-h { font-size: clamp(36px, 10.4vw, 58px); }
@@ -433,3 +433,48 @@ h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: 0; }
 /* product cards sit on the same black as the photos */
 .card-media { background: #000; }
 
+
+
+/* ===== design review 1 (2026-12-17) ===== */
+/* hero: one filled CTA + one text link; the hero's bottom edge melts into the header colour so no dark strip sits under it */
+.hero-btns { align-items: center; gap: 1.6rem; }
+.hero .tlink { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font: 600 .86rem/1.2 var(--he); letter-spacing: .05em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: opacity .25s; }
+.hero .tlink:hover { opacity: .75; }
+.hero::after { content: ""; position: absolute; z-index: 2; inset: auto 0 0; height: 36px; background: linear-gradient(to bottom, transparent, var(--hdr-solid)); pointer-events: none; }
+.film { margin-top: -1px; }
+@media (max-width: 600px) { .hero-btns .btn { flex: 0 1 auto; padding: 0 1.6rem; } .hero-btns { gap: 1.2rem; } }
+
+/* worlds mosaic: the wide tile's caption sits bottom-start, a gradient only on that edge (the stone stays clear) */
+.tile.wide { align-items: flex-end; justify-content: flex-start; padding: 0 clamp(1.2rem, 2.4vw, 2.2rem) clamp(1.4rem, 2.4vw, 2.2rem); }
+.tile.wide::after { background: linear-gradient(0deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 45%); }
+.tile.wide .tile-in { text-align: start; }
+.tile.wide .tile-in span { justify-content: flex-start; }
+
+/* collection grid: rows wrap and the last row is centred, never one card followed by empty cells */
+.grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.grid > .card { flex: 0 0 calc((100% - 30px) / 4); min-width: 0; }
+@media (max-width: 980px) { .grid > .card { flex-basis: calc((100% - 10px) / 2); } }
+
+/* type after the film */
+.card-info h3 { font-size: 16px; }
+.card-info .mat { font-size: 13px; }
+.card-info .price { font-size: 15px; }
+.sec-head h2 { font-size: clamp(36px, 4.4vw, 64px); }
+.ftr-cols a, .ftr-cols span { font-size: 15px; }
+.legal { font-size: 13px; }
+
+/* film: on narrow screens the stage index moves to the bottom row, away from the product */
+@media (max-width: 900px) {
+  .film-dots, html[dir="rtl"] .film-dots { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; left: auto; right: 10px; flex-direction: row; }
+  .film-dots button { font-size: 10px; min-width: 44px; min-height: 44px; }
+}
+/* phone/tablet film copy: clear of the index row, paragraph capped at three lines (the full text is in .film-flat for screen readers) */
+@media (max-aspect-ratio: 85/100) {
+  .fch { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
+  .fch-p { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+/* the larger name and price wrap instead of pushing the price out of narrow cards (ru at 360 px) */
+.card-info { flex-wrap: wrap; row-gap: .3rem; }
+.card-info > div { min-width: 0; }
+/* the hero's bottom fades into the header colour: a solid band for the last 24 px, so no sparkle strip shows under the header */
+.hero::after { height: 64px; background: linear-gradient(to bottom, transparent, var(--hdr-solid) 62%); }

@@ -18,8 +18,9 @@
       h.dataset.mode = localStorage.getItem("luxTheme") || "dark";
     })();
   </script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   <link href="fonts/accessibility.css" rel="stylesheet" />
-  <link rel="stylesheet" href="maison.css" />
+  <link rel="stylesheet" href="maison.css?v=20261217r1" />
   <style>
     .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem var(--pad); border-bottom: 1px solid var(--line); }
     .doc-top .logo { color: var(--ink); }
@@ -51,11 +52,11 @@
     <h2 data-t="a11yPlaceH"></h2>
     <p data-t="a11yPlace"></p>
     <h2 data-t="a11yContactH"></h2>
-    <p data-t="a11yContactText"></p>
-    <p><a id="tel"></a></p>
+    <p id="a11yContact" data-t="a11yContactText"></p>
+    <p id="telP"><a id="tel"></a></p>
   </main>
-  <script src="data.js"></script>
-  <script src="brands.js"></script>
+  <script src="data.js?v=20261217r1"></script>
+  <script src="brands.js?v=20261217r1"></script>
   <script>
     // brand overrides saved by the admin panel (cached by the home page)
     try {
@@ -64,11 +65,15 @@
         if (s.phone) BRAND.phone = s.phone;
         if (s.logo_text) BRAND.logo.text = s.logo_text;
         if (s.logo_img) BRAND.logo.img = s.logo_img;
-        Object.keys(s.text || {}).forEach(function (l) { BRAND.text[l] = Object.assign(BRAND.text[l] || {}, s.text[l]); });
+        Object.keys(s.text || {}).forEach(function (l) {
+          var o = Object.assign({}, s.text[l]);
+          Object.keys(o).forEach(function (k) { if (/^(address|street|availVal|heroSub)$/.test(k) && window.isPlaceholder(o[k])) delete o[k]; });
+          BRAND.text[l] = Object.assign(BRAND.text[l] || {}, o);
+        });
       }
     } catch (e) {}
   </script>
-  <script src="i18n.js"></script>
+  <script src="i18n.js?v=20261217r1"></script>
   <script>
     (function () {
       var I = I18N, t = I.t, B = BRAND, $ = function (id) { return document.getElementById(id); };
@@ -79,10 +84,15 @@
       $("upd").textContent = t("a11yUpdated", { date: d.toLocaleDateString(I.lang === "ar" ? "ar-EG" : I.lang, { year: "numeric", month: "long", day: "numeric" }) });
       $("done").innerHTML = t("a11yDone").map(function (x) { return "<li></li>"; }).join("");
       [].forEach.call($("done").children, function (li, i) { li.textContent = t("a11yDone")[i]; });
-      var lg = $("logo"); lg.setAttribute("aria-label", t("name"));
+      var lg = $("logo");
+      // the accessible name starts with the visible logo text (WCAG 2.5.3), as on the home page
+      lg.setAttribute("aria-label", !B.logo.img && B.logo.text && t("name").toLowerCase().indexOf(B.logo.text.toLowerCase()) < 0 ? B.logo.text + " · " + t("name") : t("name"));
       if (B.logo.img) { var im = new Image(); im.src = B.logo.img; im.alt = ""; im.style.height = "36px"; im.style.width = "auto"; lg.appendChild(im); }
       else lg.textContent = B.logo.text;
-      $("tel").href = "tel:" + B.phone.replace(/\D/g, ""); $("tel").textContent = B.phone; $("tel").dir = "ltr";
+      // no real phone (empty or a placeholder): the statement names the contact without a number
+      var ph = window.realPhone(B.phone);
+      if (ph) { $("tel").href = "tel:" + ph.replace(/\D/g, ""); $("tel").textContent = ph; $("tel").dir = "ltr"; }
+      else { $("telP").hidden = true; $("a11yContact").textContent = t("a11yContactNoPhone"); }
     })();
   </script>
 </body>
