@@ -13,6 +13,9 @@
   var pad2 = function (i) { return String(i).padStart(2, "0"); };
   var pad3 = function (i) { return String(i).padStart(3, "0"); };
   var XF0 = 0.22, BG = "#E9E0D2";
+  var hex = function (h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); };
+  var mix = function (a, b, t) { return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }); };
+  var SVGNS = "http://www.w3.org/2000/svg";
 
   function Film(sec) {
     var id = sec.getAttribute("data-film"), F = FILMS[id], N = F.clips, NF = F.frames, D = (NF - 1) / F.fps;
@@ -20,6 +23,7 @@
     var chs = $(".film-chs", sec), dotsOl = $(".film-dots", sec), hint = $(".film-hint", sec), bar = $(".film-load i", sec);
     var set = null, img = [], loaded = 0, want = false, W = 0, Hh = 0, DPR = 1, hdrH = 0, mob = false, rtl = false;
     var pS = -1, scrolled = false, t0 = performance.now(), chEls = [], dots = [], visible = false;
+    var TONES = (F.tones || [BG]).map(hex), tone = TONES[0], CO = F.callouts || null, coEls = [], coWrap = null, coSvg = null;
     var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); } };
 
     function pickSet() { return innerWidth / innerHeight < 0.85 ? "m" : "d"; } // same breakpoint as maison.css (max-aspect-ratio: 85/100): tablets in portrait get the stacked phone layout
@@ -91,11 +95,11 @@
       var iw = im.naturalWidth, ih = im.naturalHeight;
       if (mob) {
         var dw = W, dh = ih * W / iw, y = clamp(Hh - 300 - dh, hdrH - 0.15 * dh, hdrH + 20);
-        return { x: 0, y: y, w: dw, h: dh, flip: false };
+        return { x: 0, y: y, w: dw, h: dh, flip: false, sc: W / iw };
       }
       var s = Math.max(W / iw, Hh / ih), w = iw * s, h2 = ih * s, fx = F.fx[k] || 0.62;
       var x = w - W > 1 ? clamp(W * 0.62 - fx * w, W - w, 0) : (W - w) / 2;
-      return { x: x, y: (Hh - h2) / 2, w: w, h: h2, flip: rtl };
+      return { x: x, y: (Hh - h2) / 2, w: w, h: h2, flip: rtl, sc: s };
     }
     function drawImg(im, k, al) {
       var p = place(im, k);
@@ -115,11 +119,54 @@
     }
     function fades(p) {
       if (!mob || !p) return;
-      var top = p.y, bot = p.y + p.h, g;
-      g = cx.createLinearGradient(0, top, 0, top + 46); g.addColorStop(0, "rgba(233,224,210,1)"); g.addColorStop(1, "rgba(233,224,210,0)");
+      var top = p.y, bot = p.y + p.h, g, c = tone.join(",");
+      g = cx.createLinearGradient(0, top, 0, top + 46); g.addColorStop(0, "rgba(" + c + ",1)"); g.addColorStop(1, "rgba(" + c + ",0)");
       cx.fillStyle = g; cx.fillRect(0, top, W, 46);
-      g = cx.createLinearGradient(0, bot - 110, 0, bot); g.addColorStop(0, "rgba(233,224,210,0)"); g.addColorStop(1, "rgba(233,224,210,1)");
+      g = cx.createLinearGradient(0, bot - 110, 0, bot); g.addColorStop(0, "rgba(" + c + ",0)"); g.addColorStop(1, "rgba(" + c + ",1)");
       cx.fillStyle = g; cx.fillRect(0, bot - 110, W, 111);
+    }
+    // leader lines from the stone, the claws and the band to short labels; drawn by the scroll on the last hold
+    function buildCallouts() {
+      if (!CO) return;
+      if (!coWrap) {
+        coWrap = document.createElement("div"); coWrap.className = "film-co"; coWrap.setAttribute("aria-hidden", "true");
+        coSvg = document.createElementNS(SVGNS, "svg"); coWrap.appendChild(coSvg);
+        stage.insertBefore(coWrap, chs);
+      }
+      coSvg.innerHTML = ""; Array.prototype.forEach.call(coWrap.querySelectorAll(".fco"), function (n) { n.remove(); });
+      coEls = CO.items.map(function (it) {
+        var line = document.createElementNS(SVGNS, "polyline"), dot = document.createElementNS(SVGNS, "circle"), lab = document.createElement("span");
+        dot.setAttribute("r", "3"); coSvg.appendChild(line); coSvg.appendChild(dot);
+        lab.className = "fco"; lab.innerHTML = tr(it.t); coWrap.appendChild(lab); // trusted, from data.js (<bdi> only)
+        return { it: it, line: line, dot: dot, lab: lab };
+      });
+    }
+    function callouts(p, local) {
+      if (!coWrap) return;
+      var q = p ? clamp((local - CO.from) / (CO.to - CO.from), 0, 1) : 0;
+      coWrap.style.visibility = q > 0 ? "visible" : "hidden";
+      if (!q) return;
+      coSvg.setAttribute("viewBox", "0 0 " + W + " " + Hh); coSvg.setAttribute("width", W); coSvg.setAttribute("height", Hh);
+      coEls.forEach(function (c, i) {
+        var a = mob ? c.it.m : c.it.d, pts = [], len = 0;
+        for (var j = 0; j < 6; j += 2) {
+          var x = p.x + a[j] * p.sc, y = p.y + a[j + 1] * p.sc;
+          if (p.flip) x = W - x;
+          pts.push([x, y]);
+        }
+        // keep the label on screen: pull the end point in if it runs past the edge
+        var out = pts[2][0] > pts[0][0], lw = c.lab.offsetWidth + 14;
+        if (out && pts[2][0] + lw > W - 8) pts[2][0] = Math.max(pts[1][0] + 8, W - 8 - lw);
+        if (!out && pts[2][0] - lw < 8) pts[2][0] = Math.min(pts[1][0] - 8, 8 + lw);
+        for (j = 1; j < 3; j++) len += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]);
+        var pi = clamp(q * 1.7 - i * 0.35, 0, 1);
+        c.line.setAttribute("points", pts.map(function (pt) { return pt[0].toFixed(1) + "," + pt[1].toFixed(1); }).join(" "));
+        c.line.style.strokeDasharray = len.toFixed(1); c.line.style.strokeDashoffset = (len * (1 - pi)).toFixed(1);
+        c.dot.setAttribute("cx", pts[0][0].toFixed(1)); c.dot.setAttribute("cy", pts[0][1].toFixed(1)); c.dot.style.opacity = pi > 0 ? 1 : 0;
+        c.lab.style.left = pts[2][0].toFixed(1) + "px"; c.lab.style.top = pts[2][1].toFixed(1) + "px";
+        c.lab.style.transform = "translate(" + (out ? "6px" : "calc(-100% - 6px)") + ",-50%)";
+        c.lab.style.opacity = clamp((pi - 0.75) / 0.25, 0, 1).toFixed(3);
+      });
     }
     function progress() {
       var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
@@ -145,18 +192,23 @@
       var pos = pS * N, k = Math.min(N - 1, Math.floor(pos)), local = pos - k;
       // cross-fade length per transition; F.xfFrames shortens one (e.g. ch4 -> ch5, two rings in different places would ghost)
       var XF = F.xfFrames && F.xfFrames[k] ? Math.min(XF0, F.xfFrames[k] / NF) : XF0;
+      // section colour per stage: the chrome (field, text-side gradient, header, index) moves smoke -> amber -> cream
+      var xf0 = k < N - 1 ? sm(clamp((local - (1 - XF)) / XF, 0, 1)) : 0;
+      tone = mix(TONES[Math.min(k, TONES.length - 1)], TONES[Math.min(k + 1, TONES.length - 1)], xf0);
+      H.style.setProperty("--ftone", tone.join(" "));
       cx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      cx.fillStyle = BG; cx.fillRect(0, 0, W, Hh);
+      cx.fillStyle = "rgb(" + tone.join(",") + ")"; cx.fillRect(0, 0, W, Hh);
       var play = clamp(local / (1 - XF * 0.5), 0, 1), tk = play * D, idle = false;
       if (k === 0 && !scrolled && pS === 0) { idle = true; var T = ((now - t0) / 1000) % D; tk = T < D * 0.5 ? T : D - T; tk *= 0.6; }
       var pl = drawChapter(k, tk, 1);
       var xf = k < N - 1 ? sm(clamp((local - (1 - XF)) / XF, 0, 1)) : 0;
       var pn = xf > 0 ? drawChapter(k + 1, 0, xf) : null;
       fades(pl || pn);
+      callouts(k === (CO ? CO.hold : -1) ? pl : null, local);
       chEls.forEach(function (el, i) {
         var o = 0, y = 0;
-        if (i === k) { o = k === N - 1 ? 1 : 1 - sm(clamp((local - (1 - XF * 1.2)) / (XF * 0.6), 0, 1)); y = -30 * (1 - o); }
-        if (i === k + 1 && xf > 0) { o = sm(clamp((xf - 0.5) / 0.5, 0, 1)); y = 30 * (1 - o); }
+        if (i === k) { o = k === N - 1 ? 1 : 1 - sm(clamp((local - (1 - XF * 0.95)) / (XF * 0.4), 0, 1)); y = -24 * (1 - o); }
+        if (i === k + 1 && xf > 0) { o = sm(clamp((xf - 0.55) / 0.3, 0, 1)); y = 24 * (1 - o); }
         if (i === 0 && k === 0 && local < 0.02) { o = 1; y = 0; }
         vis(el, o, y);
       });
@@ -186,6 +238,7 @@
         li.appendChild(b); dotsOl.appendChild(li); dots.push(b);
       });
       dotsOl.setAttribute("aria-label", tr(F.title));
+      buildCallouts();
       if (hint) hint.textContent = tr(F.hint);
       $(".film-flat h2", sec).textContent = tr(F.title);
       var list = $(".film-flat ol", sec); list.innerHTML = "";
@@ -193,7 +246,22 @@
         var li = document.createElement("li"), im = document.createElement("img"), h3 = document.createElement("h3"), p = document.createElement("p");
         im.src = ROOT + "film/" + id + "/d/" + (k + 1) + "_" + pad3(C.still) + ".webp"; im.alt = ""; im.loading = "lazy"; im.width = 1600; im.height = 900;
         h3.textContent = tr(C.h).replace(/<br>/g, " "); p.textContent = tr(C.p);
-        li.appendChild(im); li.appendChild(h3); li.appendChild(p); list.appendChild(li);
+        if (CO && k === CO.hold) { // motion off: the same callouts, drawn and still
+          var fig = document.createElement("div"), svg = document.createElementNS(SVGNS, "svg");
+          fig.className = "flat-co"; svg.setAttribute("viewBox", "0 0 1600 900"); svg.setAttribute("aria-hidden", "true");
+          fig.appendChild(im); fig.appendChild(svg);
+          CO.items.forEach(function (it) {
+            var a = it.d, pl2 = document.createElementNS(SVGNS, "polyline"), c2 = document.createElementNS(SVGNS, "circle"), lab = document.createElement("span");
+            pl2.setAttribute("points", a[0] + "," + a[1] + " " + a[2] + "," + a[3] + " " + a[4] + "," + a[5]);
+            c2.setAttribute("cx", a[0]); c2.setAttribute("cy", a[1]); c2.setAttribute("r", "6");
+            svg.appendChild(pl2); svg.appendChild(c2);
+            lab.className = "fco"; lab.innerHTML = tr(it.t);
+            lab.style.left = (a[4] / 16) + "%"; lab.style.top = (a[5] / 9) + "%";
+            fig.appendChild(lab);
+          });
+          li.appendChild(fig);
+        } else li.appendChild(im);
+        li.appendChild(h3); li.appendChild(p); list.appendChild(li);
       });
     }
     return me;

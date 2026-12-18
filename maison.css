@@ -502,3 +502,71 @@ html[lang="he"] .btn, html[lang="he"] .badge, html[lang="he"] .announce > span {
 p { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
 .cfg-lead, .sec-head .aside { text-wrap: balance; }
+
+/* ===== upgrade 2026-12-18: film legibility, section colour per stage, leader-line callouts ===== */
+/* the chrome follows the stage (film.js sets --ftone on <html>): smoke, fire amber, molten amber, settling sand, cream */
+:root { --ftone: 196 188 178; }
+.film { --fink: #1a1612; --fsoft: #1a1612; background: rgb(var(--ftone)); }
+.film-stage { background: rgb(var(--ftone)); }
+/* a local gradient on the text side only, strong enough for AA over the window light; the jewel side stays untouched */
+.film-veil { background: linear-gradient(90deg, rgb(var(--ftone) / .94) 0%, rgb(var(--ftone) / .9) 26%, rgb(var(--ftone) / .62) 38%, rgb(var(--ftone) / 0) 54%); }
+html[dir="rtl"] .film-veil { background: linear-gradient(270deg, rgb(var(--ftone) / .94) 0%, rgb(var(--ftone) / .9) 26%, rgb(var(--ftone) / .62) 38%, rgb(var(--ftone) / 0) 54%); }
+.fch-h, .fch-p { color: #1a1612; }
+.fch-no { color: #5E4518; }
+.film-dots { background: rgb(var(--ftone)); }
+.film-dots button { color: #1a1612; }
+.film-dots button[aria-current] { color: #5E4518; }
+.hdr.on-ivory { background: rgb(var(--ftone) / .72); color: #1a1612; }
+.hdr.on-ivory :focus-visible { box-shadow: 0 0 0 2px rgb(var(--ftone)); }
+
+/* leader-line callouts (last hold): 1px gold lines drawn by the scroll, labels on a small cream chip */
+.film-co { position: absolute; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; }
+.film-co svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.film-co polyline, .flat-co polyline { fill: none; stroke: #A27C38; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.film-co circle, .flat-co circle { fill: #A27C38; stroke: rgba(255,250,240,.9); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.fco { position: absolute; white-space: nowrap; padding: 5px 10px 6px; background: rgba(246,240,231,.94); color: #1a1612; border: 1px solid rgba(162,124,56,.55);
+  font: 500 13px/1.2 var(--he); letter-spacing: .02em; }
+html[lang="he"] .fco, html[lang="ar"] .fco { letter-spacing: 0; }
+html[lang="ar"] .fco { font-family: "Noto Sans Arabic", var(--he); }
+html[lang="ru"] .fco { font-family: "Montserrat", var(--he); }
+@media (max-aspect-ratio: 85/100) { .fco { font-size: 12px; padding: 4px 8px 5px; } }
+/* motion off: the same callouts, drawn and still, on a full-width last still */
+.film-flat li:has(.flat-co) { grid-column: 1 / -1; }
+.flat-co { position: relative; }
+.flat-co svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flat-co .fco { transform: translate(8px, -50%); }
+@media (max-width: 700px) { .flat-co .fco { transform: translate(-100%, -130%); font-size: 12px; } }
+html[data-motion="off"] .film { background: #F2EADE; }
+
+/* favourites rail: on hover the image lifts 4% and the stone line rises on a bottom gradient; name and price stay put */
+.card-peek { display: none; }
+.rail .card-media { transition: transform .5s cubic-bezier(.23,1,.32,1); }
+.rail .card-peek { display: block; position: absolute; z-index: 2; inset: auto 0 0; padding: 2.6rem 1rem .9rem; color: #F6F0E6; font: 500 13px/1.4 var(--he);
+  background: linear-gradient(0deg, rgba(6,5,4,.86) 0%, rgba(6,5,4,.6) 55%, rgba(6,5,4,0) 100%); opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .3s cubic-bezier(.23,1,.32,1), transform .3s cubic-bezier(.23,1,.32,1), visibility 0s .3s; }
+@media (hover: hover) {
+  .rail .card:hover .card-media, .rail .card:focus-within .card-media { transform: translateY(-4%); }
+  .rail .card:hover .card-peek, .rail .card:focus-within .card-peek { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+}
+.rail { padding-top: 22px; margin-top: -22px; } /* room for the lift */
+
+/* collection: editorial grid, one large piece and four, more air */
+.grid.editorial { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2.6rem, 4vw, 4rem) clamp(14px, 1.8vw, 28px); margin-inline: 0; }
+.grid.editorial > .card { flex: none; }
+.grid.editorial > .card:first-child { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
+.grid.editorial > .card:first-child .card-media { aspect-ratio: auto; flex: 1 1 auto; min-height: 320px; }
+.grid.editorial > .card:first-child .card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.grid.editorial > .card:first-child .card-info h3 { font-size: clamp(18px, 1.6vw, 24px); }
+.grid.editorial > .card:first-child .card-info .price { font-size: 17px; }
+@media (max-width: 980px) {
+  .grid.editorial { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.editorial > .card:first-child { grid-row: auto; }
+  .grid.editorial > .card:first-child .card-media { aspect-ratio: 4 / 3; min-height: 0; flex: none; }
+}
+
+/* hero headline: the words fill one after another on load (one orchestrated moment; static when motion is off) */
+.hero-copy > h1 { opacity: 1; transform: none; animation: none; }
+.hero h1 .hw { display: inline; }
+.hero h1.fill .hw { animation: hwfill .9s cubic-bezier(.23,1,.32,1) backwards; animation-delay: calc(.25s + var(--i) * .22s); }
+@keyframes hwfill { from { color: rgba(241,234,223,.14); } }
+[data-motion="off"] .hero h1 .hw { animation: none; }

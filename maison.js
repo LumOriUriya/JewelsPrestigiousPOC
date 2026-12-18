@@ -78,9 +78,22 @@
   document.querySelectorAll("[data-img]").forEach((im) => (im.src = asset(B.images.mosaic[+im.dataset.img])));
   renderBrand();
 
+  // ---------- hero headline: split into words that fill one by word, once, after the fonts are in ----------
+  let heroFilled = false;
+  function heroWords() {
+    const h = $("heroTitle");
+    if (!h || h.querySelector(".hw")) return;
+    let i = 0;
+    h.innerHTML = h.textContent.split(/(\s+)/).map((w) => (/^\s*$/.test(w) ? w : `<span class="hw" style="--i:${i++}">${esc(w)}</span>`)).join("");
+  }
+  heroWords();
+
   // ---------- fonts: the header and hero words show once the web fonts are in (or after 1 s), so nothing shifts ----------
   void document.body.offsetHeight; // lay out now so the font requests start before fonts.ready is read
-  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1000))]).then(() => root.classList.remove("fl"));
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1000))]).then(() => {
+    root.classList.remove("fl");
+    if (!heroFilled && root.dataset.motion !== "off") { heroFilled = true; heroWords(); $("heroTitle").classList.add("fill"); }
+  });
 
   // ---------- mode ----------
   $("modeBtn").onclick = () => {
@@ -191,7 +204,7 @@
   const heAttr = (p) => (p.he ? ' lang="he" dir="rtl"' : "");
   const card = (p) => `
     <article class="card reveal" data-id="${p.id}">
-      <div class="card-media">${p.tag ? `<span class="badge"${heAttr(p)}>${esc(p.tag)}</span>` : ""}<img src="${esc(asset(p.img))}" alt="" loading="lazy" /></div>
+      <div class="card-media">${p.tag ? `<span class="badge"${heAttr(p)}>${esc(p.tag)}</span>` : ""}<img src="${esc(asset(p.img))}" alt="" loading="lazy" />${p.stone ? `<span class="card-peek" aria-hidden="true"${heAttr(p)}>${esc(p.stone)}</span>` : ""}</div>
       <div class="card-info"><div><h3><button class="card-link" type="button"${heAttr(p)}>${esc(p.name)}</button></h3><span class="mat"${heAttr(p)}>${esc(p.metal)}</span></div><span class="price"><bdi dir="ltr">${ils(p.price)}</bdi></span></div>
     </article>`;
   function renderRail() {
@@ -200,7 +213,9 @@
   }
   function renderGrid() {
     $("tabs").innerHTML = ["all", ...CATS].map((id) => `<button class="tab${id === cat ? " on" : ""}" type="button" data-id="${id}" aria-pressed="${id === cat}">${esc(t(id))}</button>`).join("");
-    $("grid").innerHTML = products.filter((p) => cat === "all" || p.cat === cat).map(card).join("");
+    const list = products.filter((p) => cat === "all" || p.cat === cat);
+    $("grid").innerHTML = list.map(card).join("");
+    $("grid").classList.toggle("editorial", list.length >= 5); // one large piece + four, then rows of four
     observe();
   }
   function setCat(c) { cat = c === "all" || CATS.includes(c) ? c : "all"; renderGrid(); }
@@ -230,7 +245,7 @@
       const row = (await r.json())[0];
       if (!row) return;
       localStorage.setItem(`brand:${B.id}`, JSON.stringify(row.data || {}));
-      mergeSettings(row.data); renderBrand();
+      mergeSettings(row.data); renderBrand(); heroWords();
     } catch (e) {}
   }
 
@@ -389,4 +404,15 @@
 
   renderRail(); renderGrid(); labelHotspots(); HERO_FX();
   load(); loadSettings();
+})();
+
+// a newer deploy (version.json) reloads the page once, so nobody keeps seeing a cached build
+(function () {
+  if (!window.BUILD || !window.fetch) return;
+  fetch("version.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+    if (!v || !v.build || v.build <= window.BUILD) return;
+    var k = "build:" + location.pathname;
+    try { if (sessionStorage.getItem(k) === v.build) return; sessionStorage.setItem(k, v.build); } catch (e) { return; }
+    location.reload();
+  }).catch(function () {});
 })();
