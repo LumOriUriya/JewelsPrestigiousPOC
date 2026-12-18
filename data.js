@@ -1,3 +1,4 @@
+window.BUILD = "20261218a"; // bump with version.json on every deploy
 // "LumOU DB" (Supabase). The anon key is public by design; writes are blocked by RLS
 // except for LumOriUriya@gmail.com.
 window.DB = {
@@ -60,6 +61,18 @@ window.PRODUCT_TR = {
 // Frames at 24 fps: film/ring/d/<clip>_<nnn>.webp (1600x900) and film/ring/m/<clip>_<nnn>.webp (720x900 phone crop).
 window.FILMS = {
   ring: { clips: 5, frames: 121, fps: 24, fx: [0.62, 0.62, 0.6, 0.62, 0.62], xfFrames: { 3: 6 }, // ch4 -> ch5: a 6-frame cut, no double exposure
+    // page chrome per stage (canvas field, text-side gradient, header, stage index): smoke, fire amber, molten amber, settling sand, cream.
+    // Only the chrome changes, never the photo; the ink #1a1612 stays AA on every tone.
+    tones: ["#C4BCB2", "#ECCDA0", "#E7C08C", "#E6DAC8", "#F2EADE"],
+    // leader-line callouts on the last hold: [anchor x,y, elbow x,y, end x,y] in photo pixels (d = 1600x900, m = 720x900 phone crop)
+    callouts: { hold: 4, from: 0.6, to: 0.93, items: [
+      { d: [1128, 242, 1214, 150, 1330, 150], m: [498, 246, 440, 168, 318, 168],
+        t: { he: "יהלום 2.1 קראט", en: "2.1 ct diamond", ru: "Бриллиант 2,1 карата", ar: "ماسة 2.1 قيراط" } },
+      { d: [1176, 262, 1262, 318, 1360, 318], m: [438, 282, 384, 318, 262, 318],
+        t: { he: "ארבע שיניים", en: "Four claws", ru: "Четыре крапана", ar: "أربعة مخالب" } },
+      { d: [1243, 540, 1300, 640, 1392, 640], m: [356, 560, 300, 626, 196, 626],
+        t: { he: "זהב <bdi>18K</bdi>", en: "18K gold", ru: "Золото 18K", ar: "ذهب <bdi>18K</bdi>" } }
+    ] },
     title: { he: "ככה נולדת טבעת", en: "How a ring is born", ru: "Как рождается кольцо", ar: "هكذا يُولد الخاتم" },
     hint: { he: "גללו", en: "Scroll", ru: "Листайте", ar: "مرّروا" },
     chapters: [
