@@ -344,6 +344,7 @@ html[lang="ru"] .hero h1, html[lang="en"] .hero h1 { font-weight: 700; }
   position: relative; height: calc(100vh + 575vh); background: var(--fbg); color: var(--fink); }
 .film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--fbg); }
 .film-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.film-loopv { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; } /* decoded here, drawn on the canvas */
 .film-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(233,224,210,.6) 0%, rgba(233,224,210,.28) 30%, rgba(233,224,210,0) 48%); }
 html[dir="rtl"] .film-veil { background: linear-gradient(270deg, rgba(233,224,210,.6) 0%, rgba(233,224,210,.28) 30%, rgba(233,224,210,0) 48%); }
 .film-chs { position: absolute; inset: 0; pointer-events: none; }

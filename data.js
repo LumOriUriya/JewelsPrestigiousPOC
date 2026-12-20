@@ -1,4 +1,4 @@
-window.BUILD = "20261218a"; // bump with version.json on every deploy
+window.BUILD = "20261220v"; // bump with version.json on every deploy
 // "LumOU DB" (Supabase). The anon key is public by design; writes are blocked by RLS
 // except for LumOriUriya@gmail.com.
 window.DB = {

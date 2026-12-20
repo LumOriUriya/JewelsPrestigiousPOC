@@ -1,7 +1,9 @@
 /* The atelier film: five short photographic clips (film/<id>/d 1600x900, film/<id>/m 720x900 phone crop, 12 fps webp frames),
    scrubbed by the scroll on a canvas. Each clip plays across its share of the section and cross-fades into the next one,
    with a big serif title, an italic line, a "01 / 05" counter and a stage index on the edge.
-   Motion off (button or reduced motion): five stills with their words instead. */
+   Motion off (button or reduced motion): five stills with their words instead.
+   Living holds: each clip ends at HOLD0 of its share; the rest of the share is a hold where a looping mp4 (film/<id>/loop/<k>-<d|m>.mp4,
+   an eased ping-pong of the clip's last frames that opens on the exact last frame) is drawn instead of the frozen frame. */
 (function () {
   "use strict";
   var H = document.documentElement, ROOT = H.getAttribute("data-root") || "";
@@ -12,7 +14,7 @@
   var tr = function (o) { if (!o) return ""; if (typeof o === "string") return o; return o[H.lang] || o.he || o.en || ""; };
   var pad2 = function (i) { return String(i).padStart(2, "0"); };
   var pad3 = function (i) { return String(i).padStart(3, "0"); };
-  var XF0 = 0.22, BG = "#E9E0D2";
+  var XF0 = 0.22, HOLD0 = 0.6, BG = "#E9E0D2";
   var hex = function (h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); };
   var mix = function (a, b, t) { return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }); };
   var SVGNS = "http://www.w3.org/2000/svg";
@@ -24,7 +26,35 @@
     var set = null, img = [], loaded = 0, want = false, W = 0, Hh = 0, DPR = 1, hdrH = 0, mob = false, rtl = false;
     var pS = -1, scrolled = false, t0 = performance.now(), chEls = [], dots = [], visible = false;
     var TONES = (F.tones || [BG]).map(hex), tone = TONES[0], CO = F.callouts || null, coEls = [], coWrap = null, coSvg = null;
-    var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); } };
+    var vids = [], vHold = -1, vGo = false, vLeft = 0, vNudge = 0, lastNow = 0;
+    var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); },
+      loop: function () { var v = vids[vHold]; return { hold: vHold, t: v ? +v.currentTime.toFixed(2) : 0, playing: !!(v && !v.paused && vGo) }; },
+      segs: function () { var r = sec.getBoundingClientRect(), y0 = scrollY + r.top, span = r.height - innerHeight;
+        return F.chapters.map(function (C, k) { return Math.round(y0 + span * (k + (k === N - 1 ? 0.8 : (HOLD0 + 1 - XF0) / 2)) / N); }); } };
+    // one muted inline loop per hold, in the DOM (1px, invisible) so every browser decodes it; drawn on the canvas
+    function vid(k) {
+      var v = vids[k];
+      if (!v) {
+        v = document.createElement("video"); v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.preload = "auto";
+        v.className = "film-loopv"; stage.appendChild(v); vids[k] = v;
+      }
+      var u = ROOT + "film/" + id + "/loop/" + (k + 1) + "-" + set + ".mp4?v=1";
+      if (v.getAttribute("data-u") !== u) { v.setAttribute("data-u", u); v.src = u; v.load(); }
+      return v;
+    }
+    function holdLoop(k, now) { // k = the hold being shown, -1 = none
+      if (k !== vHold) {
+        if (vHold >= 0 && vids[vHold]) { var old = vids[vHold]; setTimeout(function () { if (vHold !== vids.indexOf(old)) old.pause(); }, 400); }
+        vHold = k; vGo = false; vNudge = 0;
+        if (k >= 0) { var v = vid(k); try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); if (k + 1 < N) vid(k + 1); }
+      }
+      if (k < 0) return null;
+      var w = vids[k];
+      if (w.paused && now - vNudge > 700) { vNudge = now; w.play().catch(function () {}); } // some phones refuse the first play()
+      if (!vGo && !w.paused && w.readyState >= 3 && w.currentTime > 0) vGo = true; // latched: the wrap to 0 never drops the layer
+      return vGo && w.videoWidth ? w : null;
+    }
 
     function pickSet() { return innerWidth / innerHeight < 0.85 ? "m" : "d"; } // same breakpoint as maison.css (max-aspect-ratio: 85/100): tablets in portrait get the stacked phone layout
     function src(k, i) { return ROOT + "film/" + id + "/" + set + "/" + (k + 1) + "_" + pad3(i + 1) + ".webp"; }
@@ -32,6 +62,7 @@
       var s = pickSet();
       if (!want || s === set) return;
       set = s; loaded = 0; img = [];
+      vids.forEach(function (v) { if (v) v.pause(); }); vHold = -1; vGo = false; vid(0); // the first hold's loop loads with the frames
       for (var k = 0; k < N; k++) img.push(new Array(NF));
       // progressive: one frame a second of every clip first, then finer passes; inside a pass the clip nearest the scroll comes first
       var passes = [], seen = {}, total = 0;
@@ -92,7 +123,7 @@
     // desktop: cover the stage, keep the jewel at fx when the sides are cropped; mirrored in RTL so the words get the free side
     // phone: the clip spans the width at the top, fading into the ivory where the words begin
     function place(im, k) {
-      var iw = im.naturalWidth, ih = im.naturalHeight;
+      var iw = im.naturalWidth || im.videoWidth, ih = im.naturalHeight || im.videoHeight;
       if (mob) {
         var dw = W, dh = ih * W / iw, y = clamp(Hh - 300 - dh, hdrH - 0.15 * dh, hdrH + 20);
         return { x: 0, y: y, w: dw, h: dh, flip: false, sc: W / iw };
@@ -109,8 +140,9 @@
       cx.globalAlpha = 1;
       return p;
     }
-    function drawChapter(k, tsec, al) {
+    function drawChapter(k, tsec, al, lv) {
       if (al <= 0) return null;
+      if (lv) return drawImg(lv, k, al);
       var f = clamp(tsec * F.fps, 0, NF - 1), i = Math.floor(f), fr = f - i;
       var a = near(k, i); if (!a) return null;
       var p = drawImg(a, k, al);
@@ -183,10 +215,10 @@
       var hdr = $(".hdr"), dr = $("#drawer");
       var hh = hdr ? hdr.offsetHeight : hdrH; // live height: the utility row collapses once the header turns solid
       if (hdr) hdr.classList.toggle("on-ivory", r.top <= hh + 1 && r.bottom > hh && !(dr && dr.classList.contains("open")));
-      if (!visible) return false;
-      var p = progress();
+      if (!visible) { if (vHold >= 0) holdLoop(-1, now); lastNow = 0; return false; }
+      var p = progress(), dt = lastNow ? Math.min(100, now - lastNow) : 16; lastNow = now;
       if (pS < 0) pS = p;
-      pS += (p - pS) * 0.14;
+      pS += (p - pS) * (1 - Math.exp(-dt / 140)); // time-based glide: same feel at 60 and 120 Hz
       if (Math.abs(p - pS) < 0.0002) pS = p;
       if (pS > 0.002) scrolled = true;
       var pos = pS * N, k = Math.min(N - 1, Math.floor(pos)), local = pos - k;
@@ -198,9 +230,12 @@
       H.style.setProperty("--ftone", tone.join(" "));
       cx.setTransform(DPR, 0, 0, DPR, 0, 0);
       cx.fillStyle = "rgb(" + tone.join(",") + ")"; cx.fillRect(0, 0, W, Hh);
-      var play = clamp(local / (1 - XF * 0.5), 0, 1), tk = play * D, idle = false;
+      var play = clamp(local / HOLD0, 0, 1), tk = play * D, idle = false;
       if (k === 0 && !scrolled && pS === 0) { idle = true; var T = ((now - t0) / 1000) % D; tk = T < D * 0.5 ? T : D - T; tk *= 0.6; }
-      var pl = drawChapter(k, tk, 1);
+      // the hold: the clip has reached its last frame, the living loop takes over (it opens on that same frame)
+      var inHold = !idle && play >= 1 && Math.abs(p - pS) < 0.02;
+      var lv = holdLoop(inHold ? k : -1, now);
+      var pl = drawChapter(k, tk, 1, lv);
       var xf = k < N - 1 ? sm(clamp((local - (1 - XF)) / XF, 0, 1)) : 0;
       var pn = xf > 0 ? drawChapter(k + 1, 0, xf) : null;
       fades(pl || pn);
@@ -215,7 +250,7 @@
       var cur = xf > 0.5 ? k + 1 : k;
       dots.forEach(function (d, i) { if (i === cur) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
       if (hint) hint.style.opacity = pS > 0.02 ? 0 : 1;
-      return idle || Math.abs(p - pS) > 0.0002 || loaded < N * NF;
+      return idle || inHold || Math.abs(p - pS) > 0.0002 || loaded < N * NF;
     }
     function jump(k) {
       var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
@@ -283,10 +318,11 @@
     films.forEach(function (f) { f.render(); f.resize(); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) films.forEach(function (f) { if (f.sec === e.target) { f.wake(); kick(); } }); }); }, { rootMargin: "200% 0px 200% 0px" });
     films.forEach(function (f) { io.observe(f.sec); });
+    window.FILM = { loop: function () { return films[0].loop(); }, segs: function () { return films[0].segs(); } }; // read-only test hook
     addEventListener("scroll", kick, { passive: true });
     addEventListener("resize", function () { films.forEach(function (f) { f.resize(); }); kick(); });
     addEventListener("motionchange", function () {
-      if (!motionOn()) { var h = $(".hdr"); if (h) h.classList.remove("on-ivory"); } films.forEach(function (f) { if (motionOn()) { f.wake(); f.resize(); } }); kick(); });
+      if (!motionOn()) { var h = $(".hdr"); if (h) h.classList.remove("on-ivory"); Array.prototype.forEach.call(document.querySelectorAll(".film-loopv"), function (v) { v.pause(); }); } films.forEach(function (f) { if (motionOn()) { f.wake(); f.resize(); } }); kick(); });
     kick();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
