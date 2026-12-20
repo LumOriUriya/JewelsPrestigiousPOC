@@ -16,13 +16,13 @@ window.BRANDS = {
     a11yChecked: "2026-12-10", // date of the last accessibility check (shown in the statement)
 
     video: {
-      desktop: "video/hero.mp4", mobile: "video/hero-mobile.mp4",
-      poster: "video/hero-poster.jpg", posterMobile: "video/hero-poster-mobile.jpg",
+      desktop: "video/hero.mp4?v=2", mobile: "video/hero-mobile.mp4?v=2",
+      poster: "video/hero-poster.jpg?v=2", posterMobile: "video/hero-poster-mobile.jpg?v=2",
       // where the featured jewel sits in the film: [second, x, y] as fractions of the frame
       hotspots: [{
         pid: 1,
-        desktop: [[0,.643,.534],[1,.639,.533],[2,.638,.535],[3,.64,.539],[4,.645,.545],[5,.651,.549],[6,.655,.551],[7,.656,.548],[8,.653,.543],[9,.648,.538],[10,.643,.534]],
-        mobile: [[0,.5,.449],[1,.492,.448],[2,.487,.448],[3,.486,.449],[4,.491,.451],[5,.5,.453],[6,.509,.454],[7,.514,.454],[8,.513,.453],[9,.508,.451],[10,.5,.449]],
+        desktop: [[0,.620,.535],[1,.623,.532],[2,.633,.523],[3,.647,.510],[4,.662,.496],[5,.676,.483],[6,.686,.473],[7,.690,.470],[8,.687,.473],[9,.677,.482],[10,.664,.494],[11,.648,.509],[12,.634,.522],[13,.624,.531],[14,.620,.535]],
+        mobile: [[0,.490,.495],[1,.481,.495],[2,.456,.496],[3,.421,.497],[4,.381,.498],[5,.345,.499],[6,.320,.500],[7,.310,.500],[8,.318,.500],[9,.342,.499],[10,.378,.498],[11,.417,.497],[12,.454,.496],[13,.480,.495],[14,.490,.495]],
       }],
     },
     images: {
