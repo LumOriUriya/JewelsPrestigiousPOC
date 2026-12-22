@@ -165,6 +165,7 @@
   });
   function playVid() {
     if (!vid.getAttribute("src")) { fails = 0; vid.src = SRC; }
+    if (vid.readyState !== undefined && vid.readyState < 3) { if (!vid._wait) { vid._wait = 1; vid.addEventListener("canplay", () => { vid._wait = 0; if (motionOn()) playVid(); }, { once: true }); } return; } // start once it can run: no stall
     vid.play().catch(() => {});
   }
   $("vctl").onclick = () => setMotion(!motionOn(), true);

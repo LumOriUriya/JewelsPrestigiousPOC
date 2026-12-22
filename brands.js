@@ -16,7 +16,7 @@ window.BRANDS = {
     a11yChecked: "2026-12-10", // date of the last accessibility check (shown in the statement)
 
     video: {
-      desktop: "video/hero.mp4?v=2", mobile: "video/hero-mobile.mp4?v=2",
+      desktop: "video/hero.mp4?v=3", mobile: "video/hero-mobile.mp4?v=3",
       poster: "video/hero-poster.jpg?v=2", posterMobile: "video/hero-poster-mobile.jpg?v=2",
       // where the featured jewel sits in the film: [second, x, y] as fractions of the frame
       hotspots: [{

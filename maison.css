@@ -338,61 +338,88 @@ html[lang="ru"] .hero h1, html[lang="en"] .hero h1 { font-weight: 700; }
 
 [hidden] { display: none !important; }
 
-/* ===== the atelier film (film.js): five photographic clips on warm ivory, scrubbed by the scroll =====
-   Big serif title + italic line + "01 / 05" per stage, a stage index on the edge, each stage cross-fades into the next. */
-.film { --fbg: #E9E0D2; --fink: #2B241C; --fsoft: #51473B; --fgold: #7A5B24; --u: 1px;
-  position: relative; height: calc(100vh + 575vh); background: var(--fbg); color: var(--fink); }
-.film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--fbg); }
-.film-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.film-loopv { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; } /* decoded here, drawn on the canvas */
-.film-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(233,224,210,.6) 0%, rgba(233,224,210,.28) 30%, rgba(233,224,210,0) 48%); }
-html[dir="rtl"] .film-veil { background: linear-gradient(270deg, rgba(233,224,210,.6) 0%, rgba(233,224,210,.28) 30%, rgba(233,224,210,0) 48%); }
-.film-chs { position: absolute; inset: 0; pointer-events: none; }
-.fch { position: absolute; inset-inline-start: max(var(--pad), calc(50% - 640 * var(--u))); top: 50%; width: calc(540 * var(--u)); max-width: 44vw; transform: translateY(-50%); opacity: 0; visibility: hidden; will-change: opacity, transform; }
-.fch-no { margin: 0; font: 500 calc(13 * var(--u))/1 var(--wide); letter-spacing: .3em; color: var(--fgold); direction: ltr; unicode-bidi: isolate; text-align: start; }
+/* ===== the atelier (atelier.js): five photographic clips of a ring being made, each its own section with a plain looping video =====
+   Big serif title + italic line + "01 / 05" per stage, a stage index on the edge, the section colour follows the stage. */
+:root { --ftone: 196 188 178; }
+.film { --fink: #1a1612; --fsoft: #1a1612; --fgold: #5E4518; --u: min(0.06944vw, 0.12346vh);
+  position: relative; background: rgb(var(--ftone)); color: var(--fink); margin-top: -1px; }
+.fsec { --t: 196 188 178; position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: rgb(var(--t)); }
+.fsec-media { position: absolute; inset: 0; }
+.fsec-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ox, 50%) 50%; display: block; background: rgb(var(--t)); }
+html[dir="rtl"] .fsec-media video { transform: scaleX(-1); } /* mirrored in RTL so the words get the free side */
+/* a local gradient on the text side only, strong enough for AA over the window light; the jewel side stays untouched */
+.film-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(var(--t) / .94) 0%, rgb(var(--t) / .9) 26%, rgb(var(--t) / .62) 38%, rgb(var(--t) / 0) 54%); }
+html[dir="rtl"] .film-veil { background: linear-gradient(270deg, rgb(var(--t) / .94) 0%, rgb(var(--t) / .9) 26%, rgb(var(--t) / .62) 38%, rgb(var(--t) / 0) 54%); }
+.fch { position: absolute; z-index: 2; inset-inline-start: max(var(--pad), calc(50% - 640 * var(--u))); top: 50%; width: calc(540 * var(--u)); max-width: 44vw; transform: translateY(-50%); }
+.fch > * { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.23,1,.32,1), transform .9s cubic-bezier(.23,1,.32,1); }
+.fch > .fch-h { transition-delay: .08s; } .fch > .fch-p { transition-delay: .16s; }
+.fsec.in .fch > * { opacity: 1; transform: none; }
+.fch-no { margin: 0; font: 500 max(12px, calc(13 * var(--u)))/1 var(--wide); letter-spacing: .3em; color: #5E4518; direction: ltr; unicode-bidi: isolate; text-align: start; }
 html[dir="rtl"] .fch-no { text-align: right; }
-.fch-h { margin: calc(18 * var(--u)) 0 0; font-family: var(--display); font-weight: 500; font-size: calc(84 * var(--u)); line-height: .98; letter-spacing: -.01em; text-transform: uppercase; color: var(--fink); }
+.fch-h { margin: calc(18 * var(--u)) 0 0; font-family: var(--display); font-weight: 500; font-size: calc(84 * var(--u)); line-height: .98; letter-spacing: -.01em; text-transform: uppercase; color: #1a1612; }
 html[lang="he"] .fch-h, html[lang="ar"] .fch-h { font-size: calc(72 * var(--u)); line-height: 1.08; letter-spacing: 0; }
-.fch-p { margin: calc(24 * var(--u)) 0 0; font-family: var(--display); font-style: italic; font-size: calc(23 * var(--u)); line-height: 1.42; color: var(--fsoft); max-width: calc(390 * var(--u)); }
-html[lang="he"] .fch-p, html[lang="ar"] .fch-p { font-style: normal; font-size: calc(20 * var(--u)); }
-.film-dots { position: absolute; z-index: 3; inset-inline-end: calc(28 * var(--u)); top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 6px 2px; display: flex; flex-direction: column; gap: 2px; background: rgba(233,224,210,.86); border-radius: 26px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.film-dots button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 40px; padding: 0 6px; background: none; border: 0; color: var(--fsoft); font: 500 calc(11 * var(--u))/1 var(--wide); letter-spacing: .2em; cursor: pointer; direction: ltr; transition: color .4s; }
+.fch-p { margin: calc(24 * var(--u)) 0 0; font-family: var(--display); font-style: italic; font-size: max(17px, calc(23 * var(--u))); line-height: 1.42; color: #1a1612; max-width: calc(390 * var(--u)); min-width: 16em; }
+html[lang="he"] .fch-p, html[lang="ar"] .fch-p { font-style: normal; font-size: max(17px, calc(20 * var(--u))); }
+/* the stage index: on the edge while the atelier is on screen; each number jumps to its section */
+.film-dots { position: fixed; z-index: 40; inset-inline-end: 28px; top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 6px 2px; display: flex; flex-direction: column; gap: 2px;
+  background: rgb(var(--ftone)); border-radius: 26px; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+.film.on .film-dots { opacity: 1; visibility: visible; transition: opacity .4s; }
+.film-dots button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 40px; padding: 0 6px; background: none; border: 0; color: #1a1612;
+  font: 500 12px/1 var(--wide); letter-spacing: .14em; cursor: pointer; direction: ltr; transition: color .4s; }
 .film-dots button::after { content: ""; width: 0; height: 1px; background: currentColor; transition: width .4s; }
-.film-dots button[aria-current] { color: var(--fgold); }
+.film-dots button[aria-current] { color: #5E4518; }
 .film-dots button[aria-current]::after { width: 14px; }
-.film-dots button:focus-visible, .film-stage :focus-visible { outline: 2px solid var(--fink); outline-offset: 2px; }
-.film-hint { position: absolute; left: 50%; bottom: calc(26 * var(--u)); transform: translateX(-50%); margin: 0; font: 500 11px/1 var(--wide); letter-spacing: .3em; text-transform: uppercase; color: var(--fsoft); transition: opacity .5s; }
-.film-load { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: 2px; margin: 0; transition: opacity .6s; }
-.film-load i { display: block; height: 100%; background: var(--fgold); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
-.film.ready .film-load { opacity: 0; }
-.hdr.on-ivory { background: rgba(233,224,210,.62); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); color: #2B241C; box-shadow: none; }
+.film-dots button:focus-visible, .film :focus-visible { outline: 2px solid #1a1612; outline-offset: 2px; }
+.film-hint { position: absolute; z-index: 2; left: 50%; bottom: calc(26 * var(--u)); transform: translateX(-50%); margin: 0; font: 500 12px/1 var(--wide); letter-spacing: .3em; text-transform: uppercase; color: #1a1612; }
+.hdr.on-ivory { background: rgb(var(--ftone) / .72); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); color: #1a1612; box-shadow: none; }
 .hdr.on-ivory::before { opacity: 0; }
 .hdr.on-ivory .util { height: 0; opacity: 0; }
 .hdr.on-ivory .logo.has-img img { filter: none; }
-.hdr.on-ivory :focus-visible { outline-color: #2B241C; box-shadow: 0 0 0 2px #E9E0D2; }
-.film-flat { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* phones and portrait tablets: the clip sits on top, the words below it */
-@media (max-aspect-ratio: 85/100) { /* phones and portrait tablets (768x1024): stacked layout; film.js pickSet() uses the same 0.85 */
+.hdr.on-ivory :focus-visible { outline-color: #1a1612; box-shadow: 0 0 0 2px rgb(var(--ftone)); }
+/* leader-line callouts (last stage): 1px gold lines that draw in when the section arrives, labels on a small cream chip */
+.film-co { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.film-co svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.film-co polyline { fill: none; stroke: #A27C38; stroke-width: 1px; vector-effect: non-scaling-stroke; transition: stroke-dashoffset 1.4s cubic-bezier(.23,1,.32,1) .5s; }
+.film-co circle { fill: #A27C38; stroke: rgba(255,250,240,.9); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity .4s .4s; }
+.fsec.in .film-co polyline { stroke-dashoffset: 0 !important; }
+.fsec.in .film-co circle { opacity: 1; }
+.fco { position: absolute; white-space: nowrap; padding: 5px 10px 6px; background: rgba(246,240,231,.94); color: #1a1612; border: 1px solid rgba(162,124,56,.55);
+  font: 500 13px/1.2 var(--he); letter-spacing: .02em; opacity: 0; transition: opacity .6s 1.5s; }
+.fsec.in .fco { opacity: 1; }
+html[lang="he"] .fco, html[lang="ar"] .fco { letter-spacing: 0; }
+html[lang="ar"] .fco { font-family: "Noto Sans Arabic", var(--he); }
+html[lang="ru"] .fco { font-family: "Montserrat", var(--he); }
+@media (max-width: 900px) {
+  .film-dots, html[dir="rtl"] .film-dots { inset-inline-end: auto; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; left: auto; right: 10px; flex-direction: row; }
+  .film-dots button { min-width: 44px; min-height: 44px; }
+}
+/* phones and portrait tablets (768x1024): the clip on top, its words below on the stage colour */
+@media (max-aspect-ratio: 85/100) {
+  .film { --u: 1px; }
+  .fsec { height: auto; min-height: 0; display: flex; flex-direction: column; padding-bottom: 84px; }
+  .fsec-media { position: relative; inset: auto; aspect-ratio: 720 / 900; }
+  html[dir="rtl"] .fsec-media video { transform: none; }
+  .fsec-media::before, .fsec-media::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; pointer-events: none; }
+  .fsec-media::before { top: 0; height: 46px; background: linear-gradient(rgb(var(--t)), rgb(var(--t) / 0)); }
+  .fsec-media::after { bottom: -2px; height: 112px; background: linear-gradient(rgb(var(--t) / 0), rgb(var(--t)) 96%); }
+  .fsec-media::before { top: -1px; }
   .film-veil { display: none; }
-  .fch { inset-inline: 22px; width: auto; max-width: none; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); transform: none; }
+  .fch { position: relative; inset: auto; top: auto; width: auto; max-width: none; transform: none; margin: -40px 22px 0; }
   .fch-h { font-size: clamp(36px, 10.4vw, 58px); }
   html[lang="he"] .fch-h, html[lang="ar"] .fch-h { font-size: clamp(34px, 9.6vw, 52px); }
   html[lang="ru"] .fch-h { font-size: clamp(30px, 8.6vw, 50px); }
-  .fch-no { font-size: 11px; }
-  .fch-p, html[lang="he"] .fch-p, html[lang="ar"] .fch-p { font-size: 17px; margin-top: 14px; }
-  .film-dots, html[dir="rtl"] .film-dots { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; left: auto; right: 10px; flex-direction: row; }
-  .film-dots button { font-size: 10px; min-width: 44px; min-height: 44px; }
+  .fch-no { font-size: 12px; }
+  .fch-p, html[lang="he"] .fch-p, html[lang="ar"] .fch-p { font-size: 17px; margin-top: 14px; min-width: 0; }
+  .film-dots, html[dir="rtl"] .film-dots { inset-inline-end: auto; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; left: auto; right: 10px; flex-direction: row; }
+  .film-dots button { min-width: 44px; min-height: 44px; }
   .film-hint { display: none; }
+  .fco { font-size: 12px; padding: 4px 8px 5px; }
 }
-/* motion off (or reduced motion): five stills with their words */
-html[data-motion="off"] .film { height: auto; }
-html[data-motion="off"] .film-stage { display: none; }
-html[data-motion="off"] .film-flat { position: static !important; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: clamp(56px, 8vw, 96px) var(--pad); }
-.film-flat h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.4vw, 48px); text-align: center; margin: 0; color: var(--fink); }
-.film-flat ol { list-style: none; margin: 34px auto 0; padding: 0; max-width: 1240px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 26px; }
-.film-flat img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; display: block; background: #ddd3c4; }
-.film-flat h3 { font-family: var(--display); font-weight: 500; font-size: 22px; margin: 14px 0 4px; color: var(--fink); text-transform: uppercase; }
-.film-flat p { margin: 0; color: var(--fsoft); font-size: 15px; line-height: 1.5; }
+/* motion off: the stills, the words and the callouts in place, nothing moves */
+html[data-motion="off"] .fch > *, html[data-motion="off"] .fco { opacity: 1; transform: none; }
+html[data-motion="off"] .film-co polyline { stroke-dashoffset: 0 !important; }
+html[data-motion="off"] .film-co circle { opacity: 1; }
+html[data-motion="off"] .film-hint { display: none; }
 
 /* ===== Noir maison art direction (benchmark, Dec 2026): one dark world from hero to footer =====
    Dark is the default; the light toggle still gives warm ivory. Display type is a serif, like the maisons. */
@@ -464,16 +491,6 @@ h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: 0; }
 .ftr-cols a, .ftr-cols span { font-size: 15px; }
 .legal { font-size: 13px; }
 
-/* film: on narrow screens the stage index moves to the bottom row, away from the product */
-@media (max-width: 900px) {
-  .film-dots, html[dir="rtl"] .film-dots { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; left: auto; right: 10px; flex-direction: row; }
-  .film-dots button { font-size: 10px; min-width: 44px; min-height: 44px; }
-}
-/* phone/tablet film copy: clear of the index row, paragraph capped at three lines (the full text is in .film-flat for screen readers) */
-@media (max-aspect-ratio: 85/100) {
-  .fch { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
-  .fch-p { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-}
 /* the larger name and price wrap instead of pushing the price out of narrow cards (ru at 360 px) */
 .card-info { flex-wrap: wrap; row-gap: .3rem; }
 .card-info > div { min-width: 0; }
@@ -494,50 +511,10 @@ html.fl .hdr, html.fl .hero-copy, html.fl .vctls { visibility: hidden; }
 .btn { letter-spacing: .02em; }
 .badge { font-size: 12px; letter-spacing: .02em; padding: .32rem .6rem; }
 html[lang="he"] .btn, html[lang="he"] .badge, html[lang="he"] .announce > span { letter-spacing: 0; }
-/* film stage index 01–05: never under 12px, on a solid ivory pill */
-.film-dots { background: #E9E0D2; }
-.film-dots button { font-size: max(12px, calc(12 * var(--u))); letter-spacing: .14em; }
-@media (max-width: 900px) { .film-dots button { font-size: 12px; } }
-@media (max-aspect-ratio: 85/100) { .film-dots button { font-size: 12px; } }
 /* no single-word last lines */
 p { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
 .cfg-lead, .sec-head .aside { text-wrap: balance; }
-
-/* ===== upgrade 2026-12-18: film legibility, section colour per stage, leader-line callouts ===== */
-/* the chrome follows the stage (film.js sets --ftone on <html>): smoke, fire amber, molten amber, settling sand, cream */
-:root { --ftone: 196 188 178; }
-.film { --fink: #1a1612; --fsoft: #1a1612; background: rgb(var(--ftone)); }
-.film-stage { background: rgb(var(--ftone)); }
-/* a local gradient on the text side only, strong enough for AA over the window light; the jewel side stays untouched */
-.film-veil { background: linear-gradient(90deg, rgb(var(--ftone) / .94) 0%, rgb(var(--ftone) / .9) 26%, rgb(var(--ftone) / .62) 38%, rgb(var(--ftone) / 0) 54%); }
-html[dir="rtl"] .film-veil { background: linear-gradient(270deg, rgb(var(--ftone) / .94) 0%, rgb(var(--ftone) / .9) 26%, rgb(var(--ftone) / .62) 38%, rgb(var(--ftone) / 0) 54%); }
-.fch-h, .fch-p { color: #1a1612; }
-.fch-no { color: #5E4518; }
-.film-dots { background: rgb(var(--ftone)); }
-.film-dots button { color: #1a1612; }
-.film-dots button[aria-current] { color: #5E4518; }
-.hdr.on-ivory { background: rgb(var(--ftone) / .72); color: #1a1612; }
-.hdr.on-ivory :focus-visible { box-shadow: 0 0 0 2px rgb(var(--ftone)); }
-
-/* leader-line callouts (last hold): 1px gold lines drawn by the scroll, labels on a small cream chip */
-.film-co { position: absolute; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; }
-.film-co svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.film-co polyline, .flat-co polyline { fill: none; stroke: #A27C38; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-.film-co circle, .flat-co circle { fill: #A27C38; stroke: rgba(255,250,240,.9); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-.fco { position: absolute; white-space: nowrap; padding: 5px 10px 6px; background: rgba(246,240,231,.94); color: #1a1612; border: 1px solid rgba(162,124,56,.55);
-  font: 500 13px/1.2 var(--he); letter-spacing: .02em; }
-html[lang="he"] .fco, html[lang="ar"] .fco { letter-spacing: 0; }
-html[lang="ar"] .fco { font-family: "Noto Sans Arabic", var(--he); }
-html[lang="ru"] .fco { font-family: "Montserrat", var(--he); }
-@media (max-aspect-ratio: 85/100) { .fco { font-size: 12px; padding: 4px 8px 5px; } }
-/* motion off: the same callouts, drawn and still, on a full-width last still */
-.film-flat li:has(.flat-co) { grid-column: 1 / -1; }
-.flat-co { position: relative; }
-.flat-co svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.flat-co .fco { transform: translate(8px, -50%); }
-@media (max-width: 700px) { .flat-co .fco { transform: translate(-100%, -130%); font-size: 12px; } }
-html[data-motion="off"] .film { background: #F2EADE; }
 
 /* favourites rail: on hover the image lifts 4% and the stone line rises on a bottom gradient; name and price stay put */
 .card-peek { display: none; }

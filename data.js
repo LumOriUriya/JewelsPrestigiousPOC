@@ -1,4 +1,4 @@
-window.BUILD = "20261220v"; // bump with version.json on every deploy
+window.BUILD = "20261222v"; // bump with version.json on every deploy
 // "LumOU DB" (Supabase). The anon key is public by design; writes are blocked by RLS
 // except for LumOriUriya@gmail.com.
 window.DB = {
@@ -57,8 +57,8 @@ window.PRODUCT_TR = {
   },
 };
 
-// Scroll film (film.js): five short photographic clips of a ring being made, on warm ivory (used with permission, see CREDITS.md).
-// Frames at 24 fps: film/ring/d/<clip>_<nnn>.webp (1600x900) and film/ring/m/<clip>_<nnn>.webp (720x900 phone crop).
+// The atelier (atelier.js): five short photographic clips of a ring being made, on warm ivory (used with permission, see CREDITS.md).
+// One plain looping video per stage: video/atelier/<clip>-d.mp4 (1600x900) and <clip>-m.mp4 (720x900 phone crop); posters <clip>-<d|m>.jpg, stills <clip>-<d|m>-still.jpg.
 window.FILMS = {
   ring: { clips: 5, frames: 121, fps: 24, fx: [0.62, 0.62, 0.6, 0.62, 0.62], xfFrames: { 3: 6 }, // ch4 -> ch5: a 6-frame cut, no double exposure
     // page chrome per stage (canvas field, text-side gradient, header, stage index): smoke, fire amber, molten amber, settling sand, cream.
