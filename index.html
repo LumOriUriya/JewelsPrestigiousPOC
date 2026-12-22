@@ -101,6 +101,11 @@
     <section class="hero" id="hero" aria-labelledby="heroTitle">
       <div class="stage" id="stage">
         <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <script>(function () { // the hero clip starts downloading while the page is still parsing (maison.js plays it)
+          var v = document.getElementById("heroVideo"), m = matchMedia("(max-width: 760px)").matches;
+          v.poster = m ? "video/hero-poster-mobile.jpg?v=2" : "video/hero-poster.jpg?v=2";
+          if (document.documentElement.getAttribute("data-motion") !== "off") v.src = m ? "video/hero-mobile.mp4?v=3" : "video/hero.mp4?v=3";
+        })();</script>
       </div>
       <div class="hero-shade"></div>
       <div class="glow" id="glow"></div>
