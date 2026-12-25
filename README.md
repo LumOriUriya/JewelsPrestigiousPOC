@@ -10,7 +10,6 @@ Luxury jewelry showcase (monochrome editorial, interactive hero film) by Lumou. 
 
 ## Credits
 - Every image is product-only (no people). Per-image source, author and licence: [CREDITS.md](CREDITS.md).
-- Benchmark of the world's top jewelry sites: [research/luxury-benchmark.md](research/luxury-benchmark.md).
 - Logos: original proposals by Lumou.
 - Fonts: Google Fonts (OFL).
 - Prices, product names and opening hours are demo values.

@@ -30,4 +30,4 @@ Each image below was cropped and resized for the site; changes are listed per im
 `lenis.min.js`: [Lenis](https://github.com/darkroomengineering/lenis) 1.1.13 by darkroom.engineering, MIT License (smooth wheel scrolling, `smooth.js`).
 
 ## Ring configurator (img/config/)
-18 AI-generated studio photographs (AI marketing-studio, generated for Lumou on 2026-12-17): one master ring, then single-attribute edits for metal, side stones and diamond cut. Not photographs of a real product.
+18 AI-generated studio photographs (generated for Lumou on 2026-12-17): one master ring, then single-attribute edits for metal, side stones and diamond cut. Not photographs of a real product.
